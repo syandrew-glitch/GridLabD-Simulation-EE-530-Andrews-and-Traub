@@ -1,0 +1,47 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ffffff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#000000', 'lineColor': '#000000', 'fontFamily': 'Times New Roman, Times, serif', 'fontSize': '13px'}}}%%
+flowchart TD
+    SRC["<b>primary_source</b><br/>SWING Node<br/>7.2 kV L-N, Phase AN"]
+    XFMR["<b>shared_xfmr</b><br/>SINGLE_PHASE_CENTER_TAPPED, Phase AS<br/>7.2 kV Primary &rarr; 120 V / 240 V Split-Phase Secondary"]
+    SEC["<b>xfmr_secondary</b><br/>triplex_node<br/>120 V L-N / 240 V L-L, Phase AS"]
+
+    SRC --> XFMR
+    XFMR --> SEC
+
+    SEC --> M1["<b>house1_meter</b><br/>(triplex_meter)"]
+    SEC --> M2["<b>house2_meter</b><br/>(triplex_meter)"]
+    SEC --> M3["<b>house3_meter</b><br/>(triplex_meter)"]
+
+    subgraph H1 ["Service 1"]
+        direction TB
+        L1["<b>house1_load</b><br/>triplex_load<br/>Profile #17 (VA @ 0.95 pf)"]
+        W1["<b>house1_wh</b><br/>waterheater (zero-load shell)<br/>Draw #17 (gpm)"]
+    end
+
+    subgraph H2 ["Service 2"]
+        direction TB
+        L2["<b>house2_load</b><br/>triplex_load<br/>Profile #64 (VA @ 0.95 pf)"]
+        W2["<b>house2_wh</b><br/>waterheater (zero-load shell)<br/>Draw #64 (gpm)"]
+    end
+
+    subgraph H3 ["Service 3"]
+        direction TB
+        L3["<b>house3_load</b><br/>triplex_load<br/>Profile #103 (VA @ 0.95 pf)"]
+        W3["<b>house3_wh</b><br/>waterheater (zero-load shell)<br/>Draw #103 (gpm)"]
+    end
+
+    M1 --> L1
+    M1 --> W1
+    M2 --> L2
+    M2 --> W2
+    M3 --> L3
+    M3 --> W3
+
+    style SRC fill:#f4f6f9,stroke:#000,stroke-width:1.5px
+    style XFMR fill:#e8eef5,stroke:#000,stroke-width:2px
+    style SEC fill:#f4f6f9,stroke:#000,stroke-width:1.5px
+    style M1 fill:#ffffff,stroke:#000,stroke-width:1.5px
+    style M2 fill:#ffffff,stroke:#000,stroke-width:1.5px
+    style M3 fill:#ffffff,stroke:#000,stroke-width:1.5px
+    style H1 fill:#fafafa,stroke:#666,stroke-dasharray: 4 4
+    style H2 fill:#fafafa,stroke:#666,stroke-dasharray: 4 4
+    style H3 fill:#fafafa,stroke:#666,stroke-dasharray: 4 4

@@ -1,0 +1,195 @@
+<mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="650" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    
+    <!-- Utility Swing Source (Circle + Sine Wave) -->
+    <mxCell id="src_sym" value="~" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=24;fontStyle=1;strokeWidth=2;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="385" y="20" width="40" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="src_lbl" value="&lt;b&gt;primary_source&lt;/b&gt; (SWING)&lt;br&gt;7.2 kV L-N, Phase AN" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="435" y="22" width="150" height="36" as="geometry" />
+    </mxCell>
+
+    <!-- Primary Feeder Line -->
+    <mxCell id="line1" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="405" y="60" as="sourcePoint" />
+        <mxPoint x="405" y="95" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Two-Winding Center-Tapped Transformer Symbol -->
+    <mxCell id="xfmr_top" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="385" y="95" width="40" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="xfmr_bot" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;fillColor=none;strokeColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="385" y="122" width="40" height="40" as="geometry" />
+    </mxCell>
+    <!-- Center-tap neutral tick -->
+    <mxCell id="xfmr_ct" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="372" y="142" as="sourcePoint" />
+        <mxPoint x="385" y="142" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="xfmr_lbl" value="&lt;b&gt;shared_xfmr&lt;/b&gt; (SINGLE_PHASE_CENTER_TAPPED)&lt;br&gt;15 kVA (Selected) / 25 kVA (Base), Phase AS&lt;br&gt;7.2 kV Primary &amp;rarr; 120/240 V Split-Phase Secondary" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="435" y="102" width="250" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- Transformer Secondary Drop to Bus -->
+    <mxCell id="line2" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="405" y="162" as="sourcePoint" />
+        <mxPoint x="405" y="195" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Heavy Secondary Busbar -->
+    <mxCell id="sec_bus" value="" style="endArrow=none;html=1;strokeWidth=4;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="140" y="195" as="sourcePoint" />
+        <mxPoint x="670" y="195" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="bus_lbl" value="&lt;b&gt;xfmr_secondary&lt;/b&gt; (triplex_node: 120 V L-N / 240 V L-L, Phase AS)" style="text;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="380" y="172" width="290" height="22" as="geometry" />
+    </mxCell>
+
+    <!-- ================= HOUSE 1 ================= -->
+    <mxCell id="h1_drop" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="160" y="195" as="sourcePoint" />
+        <mxPoint x="160" y="230" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m1_sym" value="&lt;b&gt;M&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="144" y="230" width="32" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="m1_lbl" value="&lt;b&gt;house1_meter&lt;/b&gt;&lt;br&gt;(triplex_meter)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="180" y="231" width="85" height="30" as="geometry" />
+    </mxCell>
+    <!-- Meter down to local split -->
+    <mxCell id="h1_stem" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="160" y="262" as="sourcePoint" />
+        <mxPoint x="160" y="285" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h1_split" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="105" y="285" as="sourcePoint" />
+        <mxPoint x="215" y="285" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <!-- House 1 Load Branch -->
+    <mxCell id="h1_l_line" value="" style="endArrow=classic;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="105" y="285" as="sourcePoint" />
+        <mxPoint x="105" y="325" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h1_l_box" value="&lt;b&gt;house1_load&lt;/b&gt;&lt;br&gt;triplex_load&lt;br&gt;Profile #17 (VA)&lt;br&gt;pf = 0.95 lag" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="55" y="325" width="95" height="62" as="geometry" />
+    </mxCell>
+    <!-- House 1 WH Branch -->
+    <mxCell id="h1_w_line" value="" style="endArrow=classic;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="215" y="285" as="sourcePoint" />
+        <mxPoint x="215" y="325" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h1_w_box" value="&lt;b&gt;house1_wh&lt;/b&gt;&lt;br&gt;waterheater (4.5 kW)&lt;br&gt;Draw #17 (gpm)&lt;br&gt;&lt;i&gt;[zero-load shell]&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeDashArray=3 3;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="165" y="325" width="100" height="62" as="geometry" />
+    </mxCell>
+
+    <!-- ================= HOUSE 2 ================= -->
+    <mxCell id="h2_drop" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="405" y="195" as="sourcePoint" />
+        <mxPoint x="405" y="230" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m2_sym" value="&lt;b&gt;M&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="389" y="230" width="32" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="m2_lbl" value="&lt;b&gt;house2_meter&lt;/b&gt;&lt;br&gt;(triplex_meter)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="425" y="231" width="85" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="h2_stem" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="405" y="262" as="sourcePoint" />
+        <mxPoint x="405" y="285" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h2_split" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="350" y="285" as="sourcePoint" />
+        <mxPoint x="460" y="285" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h2_l_line" value="" style="endArrow=classic;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="350" y="285" as="sourcePoint" />
+        <mxPoint x="350" y="325" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h2_l_box" value="&lt;b&gt;house2_load&lt;/b&gt;&lt;br&gt;triplex_load&lt;br&gt;Profile #64 (VA)&lt;br&gt;pf = 0.95 lag" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="300" y="325" width="95" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="h2_w_line" value="" style="endArrow=classic;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="460" y="285" as="sourcePoint" />
+        <mxPoint x="460" y="325" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h2_w_box" value="&lt;b&gt;house2_wh&lt;/b&gt;&lt;br&gt;waterheater (4.5 kW)&lt;br&gt;Draw #64 (gpm)&lt;br&gt;&lt;i&gt;[zero-load shell]&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeDashArray=3 3;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="410" y="325" width="100" height="62" as="geometry" />
+    </mxCell>
+
+    <!-- ================= HOUSE 3 ================= -->
+    <mxCell id="h3_drop" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="650" y="195" as="sourcePoint" />
+        <mxPoint x="650" y="230" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="m3_sym" value="&lt;b&gt;M&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="634" y="230" width="32" height="32" as="geometry" />
+    </mxCell>
+    <mxCell id="m3_lbl" value="&lt;b&gt;house3_meter&lt;/b&gt;&lt;br&gt;(triplex_meter)" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="670" y="231" width="85" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="h3_stem" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="650" y="262" as="sourcePoint" />
+        <mxPoint x="650" y="285" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h3_split" value="" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="595" y="285" as="sourcePoint" />
+        <mxPoint x="705" y="285" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h3_l_line" value="" style="endArrow=classic;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="595" y="285" as="sourcePoint" />
+        <mxPoint x="595" y="325" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h3_l_box" value="&lt;b&gt;house3_load&lt;/b&gt;&lt;br&gt;triplex_load&lt;br&gt;Profile #103 (VA)&lt;br&gt;pf = 0.95 lag" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="545" y="325" width="95" height="62" as="geometry" />
+    </mxCell>
+    <mxCell id="h3_w_line" value="" style="endArrow=classic;html=1;strokeWidth=1.5;strokeColor=#000000;" edge="1" parent="1">
+      <mxGeometry width="50" height="50" relative="1" as="geometry">
+        <mxPoint x="705" y="285" as="sourcePoint" />
+        <mxPoint x="705" y="325" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="h3_w_box" value="&lt;b&gt;house3_wh&lt;/b&gt;&lt;br&gt;waterheater (4.5 kW)&lt;br&gt;Draw #103 (gpm)&lt;br&gt;&lt;i&gt;[zero-load shell]&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeDashArray=3 3;fillColor=#ffffff;strokeColor=#000000;fontFamily=Times New Roman;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="655" y="325" width="100" height="62" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>
