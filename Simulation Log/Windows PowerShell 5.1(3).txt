@@ -1,0 +1,998 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\ewtra> $SimDir = "C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+PS C:\Users\ewtra> $PyDir  = "C:\Users\ewtra\Desktop\GridLab-D\Python Folder"
+PS C:\Users\ewtra>
+PS C:\Users\ewtra> New-Item -ItemType Directory -Force -Path $PyDir | Out-Null
+PS C:\Users\ewtra> Set-Location $SimDir
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> $psScript = @'
+>> <#
+>> ================================================================================
+>> PSU EE 5/430 - Term Project: Task 2 Simulation Runner
+>> Script:      run_task2.ps1
+>> Environment: Windows PowerShell 5.1 | GridLAB-D 5.3.0-20095 (64-bit Windows)
+>> AI Notice:   Automation and GLM templates developed with assistance from Gemini.
+>>
+>> Description:
+>>   Runs the 4 required ZIP load comparison cases on the three-house feeder:
+>>     1. case1_const_power     (Z=0.0, I=0.0, P=1.0)
+>>     2. case2_const_current   (Z=0.0, I=1.0, P=0.0)
+>>     3. case3_const_impedance (Z=1.0, I=0.0, P=0.0)
+>>     4. case4_mixed_zip       (Z=0.4, I=0.3, P=0.3)
+>>   Records transformer power/currents, secondary bus voltages/currents, service
+>>   meter power/voltages/currents, and water-heater power/temperature/draws at
+>>   1-minute intervals into .\Output\Task2\<case_name>\.
+>> ================================================================================
+>> #>
+>>
+>> $ErrorActionPreference = "Stop"
+>> $WorkDir = "C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+>> Set-Location $WorkDir
+>>
+>> # Verify Task 1 .player files exist before running Task 2
+>> foreach ($id in @(17, 64, 103)) {
+>>     if (-not (Test-Path ".\Input\house_${id}_va.player")) {
+>>         throw "Missing .\Input\house_${id}_va.player. Run Task 1 player conversion first."
+>>     }
+>>     if (-not (Test-Path ".\Input\water_draw_${id}.csv")) {
+>>         throw "Missing .\Input\water_draw_${id}.csv."
+>>     }
+>> }
+>>
+>> $Cases = @(
+>>     @{ Name = "case1_const_power";     Label = "Constant Power (100% P)";          Z = "0.0"; I = "0.0"; P = "1.0" },
+>>     @{ Name = "case2_const_current";   Label = "Constant Current (100% I)";        Z = "0.0"; I = "1.0"; P = "0.0" },
+>>     @{ Name = "case3_const_impedance"; Label = "Constant Impedance (100% Z)";      Z = "1.0"; I = "0.0"; P = "0.0" },
+>>     @{ Name = "case4_mixed_zip";       Label = "Mixed ZIP (40% Z / 30% I / 30% P)";Z = "0.4"; I = "0.3"; P = "0.3" }
+>> )
+>>
+>> foreach ($c in$Cases) {
+>>     $CaseName =$c.Name
+>>     $OutSub   = "Output/Task2/$CaseName"
+>>     New-Item -ItemType Directory -Force -Path ".\Output\Task2\$CaseName" | Out-Null
+>>
+>>     $glmContent = @"
+>> // =========================================================================
+>> // EE 5/430 Term Project - Task 2: $($c.Label)
+>> // Software: GridLAB-D 5.3.0-20095 (1b2e463:HEAD) 64-bit WINDOWS RELEASE
+>> // Simulation Window: 2025-09-01 00:00:00 to 2025-09-02 00:00:00 (24 hours)
+>> // =========================================================================
+>>
+>> clock {
+>>     timezone PST+8PDT;
+>>     starttime '2025-09-01 00:00:00';
+>>     stoptime '2025-09-02 00:00:00';
+>> }
+>>
+>> module powerflow {
+>>     solver_method NR;
+>> };
+>> module residential {
+>>     implicit_enduses NONE;
+>> };
+>> module tape;
+>>
+>> // -------------------------------------------------------------------------
+>> // 1. PRIMARY FEEDER SOURCE & SHARED CENTER-TAPPED TRANSFORMER
+>> // -------------------------------------------------------------------------
+>> object node {
+>>     name primary_source;
+>>     phases AN;
+>>     bustype SWING;
+>>     nominal_voltage 7200.0;
+>> }
+>>
+>> object transformer_configuration {
+>>     name shared_xfmr_config;
+>>     connect_type SINGLE_PHASE_CENTER_TAPPED;
+>>     install_type POLETOP;
+>>     power_rating 25.0 kVA;
+>>     powerA_rating 25.0 kVA;
+>>     primary_voltage 7200.0 V;
+>>     secondary_voltage 120.0 V;
+>>     impedance 0.01+0.06j;
+>> }
+>>
+>> object transformer {
+>>     name shared_xfmr;
+>>     phases AS;
+>>     from primary_source;
+>>     to xfmr_secondary;
+>>     configuration shared_xfmr_config;
+>> }
+>>
+>> // Ideal zero-impedance secondary bus meter to capture total secondary P, Q, I, V
+>> object triplex_meter {
+>>     name xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 2. HOUSE 1 SERVICE (Profiles #17)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house1_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house1_load;
+>>     parent house1_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 $($c.P);
+>>     current_fraction_12 $($c.I);
+>>     impedance_fraction_12 $($c.Z);
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_17_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house1_shell;
+>>     parent house1_meter;
+>>     heating_system_type NONE;
+>>     auxiliary_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     system_mode OFF;
+>>     thermostat_control NONE;
+>>
+>>     object waterheater {
+>>         name house1_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_17.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 3. HOUSE 2 SERVICE (Profiles #64)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house2_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house2_load;
+>>     parent house2_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 $($c.P);
+>>     current_fraction_12 $($c.I);
+>>     impedance_fraction_12 $($c.Z);
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_64_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house2_shell;
+>>     parent house2_meter;
+>>     heating_system_type NONE;
+>>     auxiliary_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     system_mode OFF;
+>>     thermostat_control NONE;
+>>
+>>     object waterheater {
+>>         name house2_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_64.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 4. HOUSE 3 SERVICE (Profiles #103)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house3_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house3_load;
+>>     parent house3_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 $($c.P);
+>>     current_fraction_12 $($c.I);
+>>     impedance_fraction_12 $($c.Z);
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_103_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house3_shell;
+>>     parent house3_meter;
+>>     heating_system_type NONE;
+>>     auxiliary_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     system_mode OFF;
+>>     thermostat_control NONE;
+>>
+>>     object waterheater {
+>>         name house3_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_103.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 5. TASK 2 MEASUREMENT RECORDERS (1-minute interval)
+>> // -------------------------------------------------------------------------
+>> object recorder {
+>>     parent shared_xfmr;
+>>     property power_in,power_out,power_losses,current_in_A;
+>>     interval 60;
+>>     file "$OutSub/transformer.csv";
+>> }
+>>
+>> object recorder {
+>>     parent xfmr_secondary;
+>>     property measured_real_power,measured_reactive_power,voltage_12,voltage_1,voltage_2,measured_current_1,measured_current_2,measured_current_N;
+>>     interval 60;
+>>     file "$OutSub/xfmr_secondary_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house1_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12,voltage_1,voltage_2,measured_current_1,measured_current_2,measured_current_N;
+>>     interval 60;
+>>     file "$OutSub/house1_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house2_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12,voltage_1,voltage_2,measured_current_1,measured_current_2,measured_current_N;
+>>     interval 60;
+>>     file "$OutSub/house2_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house3_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12,voltage_1,voltage_2,measured_current_1,measured_current_2,measured_current_N;
+>>     interval 60;
+>>     file "$OutSub/house3_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house1_wh;
+>>     property actual_kW,power,temperature,water_demand;
+>>     interval 60;
+>>     file "$OutSub/house1_wh.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house2_wh;
+>>     property actual_kW,power,temperature,water_demand;
+>>     interval 60;
+>>     file "$OutSub/house2_wh.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house3_wh;
+>>     property actual_kW,power,temperature,water_demand;
+>>     interval 60;
+>>     file "$OutSub/house3_wh.csv";
+>> }
+>> "@
+>>
+>>     $GlmFile = "task2_$CaseName.glm"
+>>     [System.IO.File]::WriteAllText("$WorkDir\$GlmFile", $glmContent)
+>>
+>>     Write-Host "`nRunning $CaseName ($($c.Label))..." -ForegroundColor Cyan
+>>     gridlabd $GlmFile
+>>     if ($LASTEXITCODE -ne 0) {
+>>         throw "GridLAB-D failed on $GlmFile with exit code $LASTEXITCODE"
+>>     }
+>>     Write-Host "Completed $CaseName (Exit code: 0)" -ForegroundColor Green
+>> }
+>>
+>> Write-Host "`nAll 4 Task 2 ZIP simulation cases completed successfully!" -ForegroundColor Green
+>> '@
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> [System.IO.File]::WriteAllText("$SimDir\run_task2.ps1", $psScript)
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> & "$SimDir\run_task2.ps1"
+At C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder\run_task2.ps1:41 char:12
++ foreach ($c in$Cases) {
++            ~
+Missing 'in' after variable in foreach loop.
+At C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder\run_task2.ps1:41 char:21
++ foreach ($c in$Cases) {
++                     ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParseException
+    + FullyQualifiedErrorId : MissingInInForeach
+
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> $PyDir = "C:\Users\ewtra\Desktop\GridLab-D\Python Folder"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> $pyCode = @'
+>> """
+>> ================================================================================
+>> PSU EE 5/430 - Term Project: Task 2 Post-Processing & Plotting Script
+>> File:        task2_analysis_and_plots.py
+>> Directory:   C:\Users\ewtra\Desktop\GridLab-D\Python Folder
+>> AI Notice:   Post-processing and visualization script developed with Gemini.
+>>
+>> Description:
+>>   Reads GridLAB-D 5.3.0 Task 2 recorder CSVs from:
+>>     C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder\Output\Task2\
+>>   and writes all plots (.png), summary tables (.csv), and numerical verification
+>>   reports (.txt) into:
+>>     C:\Users\ewtra\Desktop\GridLab-D\Python Folder\
+>> ================================================================================
+>> """
+>>
+>> import os
+>> import re
+>> import math
+>> import cmath
+>> import numpy as np
+>> import pandas as pd
+>> import matplotlib.pyplot as plt
+>> import matplotlib.dates as mdates
+>>
+>> # ------------------------------------------------------------------------------
+>> # 1. DIRECTORY CONFIGURATION
+>> # ------------------------------------------------------------------------------
+>> SIM_DIR = r"C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+>> OUT_DIR = r"C:\Users\ewtra\Desktop\GridLab-D\Python Folder"
+>> os.makedirs(OUT_DIR, exist_ok=True)
+>>
+>> CASES = [
+>>     ("case1_const_power",     "Constant Power (100% P)"),
+>>     ("case2_const_current",   "Constant Current (100% I)"),
+>>     ("case3_const_impedance", "Constant Impedance (100% Z)"),
+>>     ("case4_mixed_zip",       "Mixed ZIP (40% Z / 30% I / 30% P)"),
+>> ]
+>>
+>> NOMINAL_V_LL = 240.0  # Line-to-line nominal voltage (V) for voltage_12 checks
+>> NOMINAL_V_LN = 120.0  # Line-to-neutral nominal voltage (V) for voltage_1 / voltage_2
+>>
+>> # ------------------------------------------------------------------------------
+>> # 2. GRIDLAB-D CSV & COMPLEX PARSING HELPERS
+>> # ------------------------------------------------------------------------------
+>> def parse_gld_complex(val):
+>>     """Parse GridLAB-D complex strings (+a+bj, +mag+angd, +mag+angr) or floats."""
+>>     if isinstance(val, (int, float, np.number)):
+>>         return complex(float(val), 0.0)
+>>     s = str(val).strip()
+>>     # Polar degrees: e.g., +239.679-0.145715d
+>>     m_deg = re.match(r'^([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)([+-]\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)d$', s)
+>>     if m_deg:
+>>         mag = float(m_deg.group(1))
+>>         ang_rad = math.radians(float(m_deg.group(2)))
+>>         return cmath.rect(mag, ang_rad)
+>>     # Polar radians: e.g., +239.679-0.0025r
+>>     m_rad = re.match(r'^([+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)([+-]\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)r$', s)
+>>     if m_rad:
+>>         mag = float(m_rad.group(1))
+>>         ang_rad = float(m_rad.group(2))
+>>         return cmath.rect(mag, ang_rad)
+>>     # Rectangular: e.g., +1234.56+456.78j
+>>     if s.endswith(('j', 'i')):
+>>         return complex(s.replace('i', 'j'))
+>>     return complex(float(s), 0.0)
+>>
+>>
+>> def read_gld_recorder(filepath):
+>>     """Read a GridLAB-D recorder CSV, extracting the '# timestamp,...' header."""
+>>     header_cols = None
+>>     skip_rows = 0
+>>     with open(filepath, "r", encoding="utf-8", errors="replace") as f:
+>>         for idx, line in enumerate(f):
+>>             if line.startswith("# timestamp"):
+>>                 header_cols = [c.strip() for c in line.lstrip("#").strip().split(",")]
+>>                 skip_rows = idx + 1
+>>                 break
+>>     if header_cols is None:
+>>         raise ValueError(f"Could not find '# timestamp' header in {filepath}")
+>>
+>>     df = pd.read_csv(filepath, skiprows=skip_rows, names=header_cols)
+>>     # Strip timezone suffix (e.g., ' PDT' or ' PST') for clean datetime parsing
+>>     df["dt"] = pd.to_datetime(df["timestamp"].str.replace(r"\s+[A-Z]{3,4}$", "", regex=True))
+>>     return df
+>>
+>>
+>> def load_case_data(case_name):
+>>     """Load all recorder CSVs for a given Task 2 ZIP case."""
+>>     cdir = os.path.join(SIM_DIR, "Output", "Task2", case_name)
+>>     xfmr = read_gld_recorder(os.path.join(cdir, "transformer.csv"))
+>>     sec  = read_gld_recorder(os.path.join(cdir, "xfmr_secondary_meter.csv"))
+>>     h1   = read_gld_recorder(os.path.join(cdir, "house1_meter.csv"))
+>>     h2   = read_gld_recorder(os.path.join(cdir, "house2_meter.csv"))
+>>     h3   = read_gld_recorder(os.path.join(cdir, "house3_meter.csv"))
+>>     wh1  = read_gld_recorder(os.path.join(cdir, "house1_wh.csv"))
+>>     wh2  = read_gld_recorder(os.path.join(cdir, "house2_wh.csv"))
+>>     wh3  = read_gld_recorder(os.path.join(cdir, "house3_wh.csv"))
+>>
+>>     # Parse transformer complex power & primary current
+>>     s_in  = xfmr["power_in"].apply(parse_gld_complex)
+>>     s_out = xfmr["power_out"].apply(parse_gld_complex)
+>>     s_los = xfmr["power_losses"].apply(parse_gld_complex)
+>>     i_pri = xfmr["current_in_A"].apply(parse_gld_complex)
+>>
+>>     xfmr["P_in_W"]    = s_in.apply(lambda z: z.real)
+>>     xfmr["Q_in_VAR"]  = s_in.apply(lambda z: z.imag)
+>>     xfmr["S_in_VA"]   = s_in.apply(abs)
+>>     xfmr["P_out_W"]   = s_out.apply(lambda z: z.real)
+>>     xfmr["Q_out_VAR"] = s_out.apply(lambda z: z.imag)
+>>     xfmr["S_out_VA"]  = s_out.apply(abs)
+>>     xfmr["P_loss_W"]  = s_los.apply(lambda z: z.real)
+>>     xfmr["I_pri_A"]   = i_pri.apply(abs)
+>>
+>>     # Parse voltages and currents on meters
+>>     for df in [sec, h1, h2, h3]:
+>>         df["V12_mag"] = df["voltage_12"].apply(lambda x: abs(parse_gld_complex(x)))
+>>         df["V1_mag"]  = df["voltage_1"].apply(lambda x: abs(parse_gld_complex(x)))
+>>         df["V2_mag"]  = df["voltage_2"].apply(lambda x: abs(parse_gld_complex(x)))
+>>         df["I1_mag"]  = df["measured_current_1"].apply(lambda x: abs(parse_gld_complex(x)))
+>>         df["I2_mag"]  = df["measured_current_2"].apply(lambda x: abs(parse_gld_complex(x)))
+>>         df["IN_mag"]  = df["measured_current_N"].apply(lambda x: abs(parse_gld_complex(x)))
+>>         df["S_VA"]    = np.hypot(df["measured_real_power"], df["measured_reactive_power"])
+>>
+>>     # Trim final boundary sample if 1441 rows exist so energy integration is exact 1440 min (24 h)
+>>     n = min(1440, len(xfmr))
+>>     return {
+>>         "xfmr": xfmr.iloc[:n].copy(),
+>>         "sec":  sec.iloc[:n].copy(),
+>>         "h1":   h1.iloc[:n].copy(),
+>>         "h2":   h2.iloc[:n].copy(),
+>>         "h3":   h3.iloc[:n].copy(),
+>>         "wh1":  wh1.iloc[:n].copy(),
+>>         "wh2":  wh2.iloc[:n].copy(),
+>>         "wh3":  wh3.iloc[:n].copy(),
+>>     }
+>>
+>>
+>> # ------------------------------------------------------------------------------
+>> # 3. LOAD INPUT PROFILES & ALL 4 SIMULATION CASES
+>> # ------------------------------------------------------------------------------
+>> in_h17  = pd.read_csv(os.path.join(SIM_DIR, "Input", "house_profile_17.csv"))
+>> in_h64  = pd.read_csv(os.path.join(SIM_DIR, "Input", "house_profile_64.csv"))
+>> in_h103 = pd.read_csv(os.path.join(SIM_DIR, "Input", "house_profile_103.csv"))
+>>
+>> all_data = {cname: load_case_data(cname) for cname, _ in CASES}
+>> base = all_data["case1_const_power"]  # Baseline Constant Power case for Section 3.1 validation
+>>
+>> # ------------------------------------------------------------------------------
+>> # 4. SECTION 3.1 VALIDATION: SOURCE-TO-SERVICE & PEAK CHECKS
+>> # ------------------------------------------------------------------------------
+>> dt = base["xfmr"]["dt"]
+>> p_sum_services_W = (
+>>     base["h1"]["measured_real_power"]
+>>     + base["h2"]["measured_real_power"]
+>>     + base["h3"]["measured_real_power"]
+>> )
+>> q_sum_services_VAR = (
+>>     base["h1"]["measured_reactive_power"]
+>>     + base["h2"]["measured_reactive_power"]
+>>     + base["h3"]["measured_reactive_power"]
+>> )
+>> s_coinc_services_VA = np.hypot(p_sum_services_W, q_sum_services_VAR)
+>>
+>> # Residual difference between transformer input real power and sum of 3 service meters
+>> p_diff_W = base["xfmr"]["P_in_W"] - p_sum_services_W
+>> p_loss_err_W = (p_diff_W - base["xfmr"]["P_loss_W"]).abs().max()
+>>
+>> # Energy integration (1-minute intervals -> divide W-min by 60,000 for kWh)
+>> dt_hours = 1.0 / 60.0
+>> E_xfmr_in_kWh    = (base["xfmr"]["P_in_W"] * dt_hours).sum() / 1000.0
+>> E_xfmr_out_kWh   = (base["xfmr"]["P_out_W"] * dt_hours).sum() / 1000.0
+>> E_services_kWh   = (p_sum_services_W * dt_hours).sum() / 1000.0
+>> E_xfmr_loss_kWh  = (base["xfmr"]["P_loss_W"] * dt_hours).sum() / 1000.0
+>> E_wh_total_kWh   = ((base["wh1"]["actual_kW"] + base["wh2"]["actual_kW"] + base["wh3"]["actual_kW"]) * dt_hours).sum()
+>> E_nonwh_in_kWh   = ((in_h17["house power (kW)"] + in_h64["house power (kW)"] + in_h103["house power (kW)"]) * dt_hours).sum()
+>>
+>> # Individual vs. Coincident Peaks (Baseline Constant Power)
+>> peak_records = []
+>> for label, df_m in [
+>>     ("House 1 (#17)", base["h1"]),
+>>     ("House 2 (#64)", base["h2"]),
+>>     ("House 3 (#103)", base["h3"]),
+>> ]:
+>>     idx_p = df_m["measured_real_power"].idxmax()
+>>     idx_s = df_m["S_VA"].idxmax()
+>>     peak_records.append({
+>>         "Entity": label,
+>>         "Peak_Real_Power_kW": df_m.loc[idx_p, "measured_real_power"] / 1000.0,
+>>         "Time_of_Peak_P": df_m.loc[idx_p, "timestamp"],
+>>         "Peak_Apparent_Power_kVA": df_m.loc[idx_s, "S_VA"] / 1000.0,
+>>         "Time_of_Peak_S": df_m.loc[idx_s, "timestamp"],
+>>         "Peak_Line_Current_A": df_m[["I1_mag", "I2_mag"]].max(axis=1).max(),
+>>     })
+>>
+>> sum_indiv_peaks_kW  = sum(r["Peak_Real_Power_kW"] for r in peak_records)
+>> sum_indiv_peaks_kVA = sum(r["Peak_Apparent_Power_kVA"] for r in peak_records)
+>>
+>> idx_xfmr_p = base["xfmr"]["P_in_W"].idxmax()
+>> idx_xfmr_s = base["xfmr"]["S_in_VA"].idxmax()
+>> xfmr_peak_kW  = base["xfmr"].loc[idx_xfmr_p, "P_in_W"] / 1000.0
+>> xfmr_peak_kVA = base["xfmr"].loc[idx_xfmr_s, "S_in_VA"] / 1000.0
+>> coinc_sec_peak_kVA = s_coinc_services_VA.max() / 1000.0
+>>
+>> peak_records.append({
+>>     "Entity": "Sum of Non-Coincident House Peaks",
+>>     "Peak_Real_Power_kW": sum_indiv_peaks_kW,
+>>     "Time_of_Peak_P": "Non-coincident",
+>>     "Peak_Apparent_Power_kVA": sum_indiv_peaks_kVA,
+>>     "Time_of_Peak_S": "Non-coincident",
+>>     "Peak_Line_Current_A": np.nan,
+>> })
+>> peak_records.append({
+>>     "Entity": "Coincident Secondary Sum (3 Services)",
+>>     "Peak_Real_Power_kW": p_sum_services_W.max() / 1000.0,
+>>     "Time_of_Peak_P": base["xfmr"].loc[p_sum_services_W.idxmax(), "timestamp"],
+>>     "Peak_Apparent_Power_kVA": coinc_sec_peak_kVA,
+>>     "Time_of_Peak_S": base["xfmr"].loc[s_coinc_services_VA.idxmax(), "timestamp"],
+>>     "Peak_Line_Current_A": base["sec"][["I1_mag", "I2_mag"]].max(axis=1).max(),
+>> })
+>> peak_records.append({
+>>     "Entity": "Shared Transformer Input (Primary)",
+>>     "Peak_Real_Power_kW": xfmr_peak_kW,
+>>     "Time_of_Peak_P": base["xfmr"].loc[idx_xfmr_p, "timestamp"],
+>>     "Peak_Apparent_Power_kVA": xfmr_peak_kVA,
+>>     "Time_of_Peak_S": base["xfmr"].loc[idx_xfmr_s, "timestamp"],
+>>     "Peak_Line_Current_A": base["xfmr"]["I_pri_A"].max(),
+>> })
+>>
+>> df_peaks = pd.DataFrame(peak_records)
+>> df_peaks.to_csv(os.path.join(OUT_DIR, "task2_validation_and_peaks_summary.csv"), index=False)
+>>
+>> # ------------------------------------------------------------------------------
+>> # 5. SECTION 3.2: FOUR-CASE ZIP COMPARISON TABLE
+>> # ------------------------------------------------------------------------------
+>> zip_rows = []
+>> for cname, clabel in CASES:
+>>     d = all_data[cname]
+>>     # Coincident service apparent power: sum P at t, sum Q at t, then sqrt(P^2 + Q^2)
+>>     p_sec_W   = d["h1"]["measured_real_power"] + d["h2"]["measured_real_power"] + d["h3"]["measured_real_power"]
+>>     q_sec_VAR = d["h1"]["measured_reactive_power"] + d["h2"]["measured_reactive_power"] + d["h3"]["measured_reactive_power"]
+>>     s_sec_kVA = np.hypot(p_sec_W, q_sec_VAR) / 1000.0
+>>
+>>     # Transformer input coincident apparent power
+>>     s_xfmr_kVA = d["xfmr"]["S_in_VA"] / 1000.0
+>>
+>>     # Minimum service voltage across all 3 house meters (Line-to-Line 240 V nominal)
+>>     v_all_ll = pd.concat([d["h1"]["V12_mag"], d["h2"]["V12_mag"], d["h3"]["V12_mag"]], axis=1)
+>>     min_v_ll = v_all_ll.min().min()
+>>     min_v_pu = min_v_ll / NOMINAL_V_LL
+>>
+>>     # Also track minimum Line-to-Neutral voltage (120 V nominal)
+>>     v_all_ln = pd.concat([
+>>         d["h1"]["V1_mag"], d["h1"]["V2_mag"],
+>>         d["h2"]["V1_mag"], d["h2"]["V2_mag"],
+>>         d["h3"]["V1_mag"], d["h3"]["V2_mag"],
+>>     ], axis=1)
+>>     min_v_ln = v_all_ln.min().min()
+>>
+>>     # Daily energies (kWh)
+>>     e_service_kWh = (p_sec_W * dt_hours).sum() / 1000.0
+>>     e_xfmr_kWh    = (d["xfmr"]["P_in_W"] * dt_hours).sum() / 1000.0
+>>     e_wh_kWh      = ((d["wh1"]["actual_kW"] + d["wh2"]["actual_kW"] + d["wh3"]["actual_kW"]) * dt_hours).sum()
+>>     e_nonwh_kWh   = e_service_kWh - e_wh_kWh
+>>
+>>     zip_rows.append({
+>>         "ZIP_Case": clabel,
+>>         "Peak_Coincident_Service_kVA": round(s_sec_kVA.max(), 3),
+>>         "Peak_Transformer_Input_kVA": round(s_xfmr_kVA.max(), 3),
+>>         "Peak_Timestamp": d["xfmr"].loc[s_xfmr_kVA.idxmax(), "timestamp"],
+>>         "Min_Service_V_LL_V": round(min_v_ll, 3),
+>>         "Min_Service_V_pu": round(min_v_pu, 5),
+>>         "Min_Service_V_LN_V": round(min_v_ln, 3),
+>>         "Daily_Service_Energy_kWh": round(e_service_kWh, 3),
+>>         "Daily_NonWH_Load_Energy_kWh": round(e_nonwh_kWh, 3),
+>>         "Daily_WH_Energy_kWh": round(e_wh_kWh, 3),
+>>         "Daily_Xfmr_Input_Energy_kWh": round(e_xfmr_kWh, 3),
+>>     })
+>>
+>> df_zip = pd.DataFrame(zip_rows)
+>> df_zip.to_csv(os.path.join(OUT_DIR, "task2_zip_comparison_table.csv"), index=False)
+>>
+>> # ------------------------------------------------------------------------------
+>> # 6. GENERATE PUBLICATION-QUALITY PLOTS IN PYTHON FOLDER
+>> # ------------------------------------------------------------------------------
+>> plt.rcParams.update({
+>>     "font.size": 10,
+>>     "axes.titlesize": 11,
+>>     "axes.labelsize": 10,
+>>     "legend.fontsize": 8.5,
+>>     "figure.dpi": 150,
+>>     "savefig.dpi": 300,
+>> })
+>>
+>> time_fmt = mdates.DateFormatter("%H:%M")
+>>
+>> # --- FIGURE 1: Household, Water-Heater, and Combined Service Demand ---
+>> fig, axes = plt.subplots(3, 1, figsize=(11, 8.5), sharex=True)
+>> house_specs = [
+>>     ("House 1 (Profile #17)", in_h17["house power (kW)"], base["wh1"]["actual_kW"],base["h1"]["measured_real_power"] / 1000.0),
+>>     ("House 2 (Profile #64)", in_h64["house power (kW)"], base["wh2"]["actual_kW"],base["h2"]["measured_real_power"] / 1000.0),
+>>     ("House 3 (Profile #103)", in_h103["house power (kW)"], base["wh3"]["actual_kW"], base["h3"]["measured_real_power"] / 1000.0),
+>> ]
+>>
+>> for ax, (title, p_in_kw, p_wh_kw, p_tot_kw) in zip(axes, house_specs):
+>>     ax.plot(dt, p_tot_kw, color="#1f4e78", lw=1.4, label="Combined Service Meter Real Power (kW)")
+>>     ax.plot(dt, p_in_kw, color="#2e8b57", lw=1.0, alpha=0.85, label="Non-WH Household Input Profile (kW)")
+>>     ax.fill_between(dt, 0, p_wh_kw, color="#d95f02", alpha=0.35, label="Explicit Water Heater Power (kW)")
+>>     ax.set_ylabel("Real Power (kW)")
+>>     ax.set_title(title, loc="left", fontweight="bold")
+>>     ax.grid(True, linestyle="--", alpha=0.4)
+>>     ax.legend(loc="upper right", ncol=3, frameon=True)
+>>
+>> axes[-1].xaxis.set_major_formatter(time_fmt)
+>> axes[-1].set_xlabel("Time of Day (2025-09-01, PDT)")
+>> fig.suptitle("Task 2: Individual Household, Water-Heater, and Combined Service RealPower (Constant Power Baseline)", fontweight="bold", y=0.995)
+>> fig.tight_layout()
+>> fig.savefig(os.path.join(OUT_DIR, "fig1_task2_house_and_wh_profiles.png"))
+>> plt.close(fig)
+>>
+>> # --- FIGURE 2: Water Heater Dynamics (Water Draw, Tank Temp, Electrical Power) ---
+>> fig, axes = plt.subplots(3, 1, figsize=(11, 8.8), sharex=True)
+>> wh_specs = [
+>>     ("House 1 Water Heater (#17)", base["wh1"]),
+>>     ("House 2 Water Heater (#64)", base["wh2"]),
+>>     ("House 3 Water Heater (#103)", base["wh3"]),
+>> ]
+>>
+>> for ax, (title, wh_df) in zip(axes, wh_specs):
+>>     ax_t = ax.twinx()
+>>     l1 = ax.bar(dt, wh_df["water_demand"], width=0.0012, color="#3182bd", alpha=0.75, label="Water Draw (gpm)")
+>>     l2 = ax.plot(dt, wh_df["actual_kW"], color="#d95f02", lw=1.2, label="Element Real Power (kW)")
+>>     l3 = ax_t.plot(dt, wh_df["temperature"], color="#2b5c8f", lw=1.4, linestyle="-", label="Tank Temperature (°F)")
+>>     ax_t.axhline(120.0, color="gray", linestyle=":", lw=0.9)
+>>     ax_t.axhline(118.0, color="gray", linestyle="--", lw=0.9)
+>>
+>>     ax.set_ylabel("Draw (gpm) / Power (kW)")
+>>     ax_t.set_ylabel("Tank Temp (°F)", color="#2b5c8f")
+>>     ax.set_ylim(0, 5.5)
+>>     ax_t.set_ylim(108, 122)
+>>     ax.set_title(title, loc="left", fontweight="bold")
+>>     ax.grid(True, linestyle="--", alpha=0.4)
+>>
+>>     lines = [l1, l2[0], l3[0]]
+>>     labels = ["Water Draw (gpm)", "Element Power (kW)", "Tank Temp (°F) [118–120°F Band]"]
+>>     ax.legend(lines, labels, loc="upper right", frameon=True)
+>>
+>> axes[-1].xaxis.set_major_formatter(time_fmt)
+>> axes[-1].set_xlabel("Time of Day (2025-09-01, PDT)")
+>> fig.suptitle("Task 2: Explicit Water Heater Coupled Thermal-Electrical Behavior", fontweight="bold", y=0.995)
+>> fig.tight_layout()
+>> fig.savefig(os.path.join(OUT_DIR, "fig2_task2_water_heater_physics.png"))
+>> plt.close(fig)
+>>
+>> # --- FIGURE 3: Source-to-Service Power Comparison & Transformer Losses ---
+>> fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7.2), sharex=True, gridspec_kw={"height_ratios": [2, 1]})
+>>
+>> ax1.plot(dt, base["xfmr"]["P_in_W"] / 1000.0, color="#111111", lw=1.6, label="Transformer Primary Input Real Power $P_{xfmr,in}$ (kW)")
+>> ax1.plot(dt, p_sum_services_W / 1000.0, color="#1b9e77", lw=1.3, linestyle="--", label="Sum of 3 Service Meters $\\sum P_{service}$ (kW)")
+>> ax1.set_ylabel("Real Power (kW)")
+>> ax1.set_title("Source-to-Service Real Power Comparison (Constant Power Case)", loc="left", fontweight="bold")
+>> ax1.grid(True, linestyle="--", alpha=0.4)
+>> ax1.legend(loc="upper right", frameon=True)
+>>
+>> ax2.plot(dt, p_diff_W, color="#d95f02", lw=1.3, label="$P_{xfmr,in} - \\sum P_{service}$ (W)")
+>> ax2.plot(dt, base["xfmr"]["P_loss_W"], color="#7570b3", lw=1.1, linestyle=":", label="GridLAB-D Transformer `power_losses` (W)")
+>> ax2.set_ylabel("Losses (W)")
+>> ax2.set_title("Transformer Real Power Losses Inside Measurement Boundary", loc="left", fontweight="bold")
+>> ax2.grid(True, linestyle="--", alpha=0.4)
+>> ax2.legend(loc="upper right", frameon=True)
+>> ax2.xaxis.set_major_formatter(time_fmt)
+>> ax2.set_xlabel("Time of Day (2025-09-01, PDT)")
+>>
+>> fig.tight_layout()
+>> fig.savefig(os.path.join(OUT_DIR, "fig3_task2_source_to_service_balance.png"))
+>> plt.close(fig)
+>>
+>> # --- FIGURE 4: Individual House Peaks vs. Coincident Transformer Peak ---
+>> fig, ax = plt.subplots(figsize=(9.5, 5.2))
+>> bar_labels = [
+>>     "House 1\n(#17 Peak)",
+>>     "House 2\n(#64 Peak)",
+>>     "House 3\n(#103 Peak)",
+>>     "Sum of Individual\nNon-Coincident Peaks",
+>>     "Coincident\nTransformer Peak",
+>> ]
+>> p_vals = [
+>>     peak_records[0]["Peak_Real_Power_kW"],
+>>     peak_records[1]["Peak_Real_Power_kW"],
+>>     peak_records[2]["Peak_Real_Power_kW"],
+>>     sum_indiv_peaks_kW,
+>>     xfmr_peak_kW,
+>> ]
+>> s_vals = [
+>>     peak_records[0]["Peak_Apparent_Power_kVA"],
+>>     peak_records[1]["Peak_Apparent_Power_kVA"],
+>>     peak_records[2]["Peak_Apparent_Power_kVA"],
+>>     sum_indiv_peaks_kVA,
+>>     xfmr_peak_kVA,
+>> ]
+>>
+>> x = np.arange(len(bar_labels))
+>> w = 0.36
+>> b1 = ax.bar(x - w/2, p_vals, width=w, color="#2b5c8f", label="Peak Real Power (kW)")
+>> b2 = ax.bar(x + w/2, s_vals, width=w, color="#d95f02", label="Peak Apparent Power (kVA)")
+>>
+>> for bars in [b1, b2]:
+>>     for bar in bars:
+>>         h = bar.get_height()
+>>         ax.annotate(f"{h:.2f}", xy=(bar.get_x() + bar.get_width()/2, h),
+>>                     xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8.5)
+>>
+>> ax.set_xticks(x)
+>> ax.set_xticklabels(bar_labels)
+>> ax.set_ylabel("Demand (kW / kVA)")
+>> ax.set_ylim(0, max(s_vals) * 1.15)
+>> ax.set_title("Task 2: Non-Coincident Service Peaks vs. Coincident Transformer Peak (Constant Power Case)", fontweight="bold")
+>> ax.grid(True, axis="y", linestyle="--", alpha=0.4)
+>> ax.legend(frameon=True)
+>> fig.tight_layout()
+>> fig.savefig(os.path.join(OUT_DIR, "fig4_task2_coincident_vs_noncoincident.png"))
+>> plt.close(fig)
+>>
+>> # --- FIGURE 5: 4-Case ZIP Comparison (Coincident Apparent Power & Min Service Voltage) ---
+>> fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7.6), sharex=True)
+>> colors = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a"]
+>> styles = ["-", "--", "-.", ":"]
+>>
+>> for (cname, clabel), col, ls in zip(CASES, colors, styles):
+>>     d = all_data[cname]
+>>     s_in_kva = d["xfmr"]["S_in_VA"] / 1000.0
+>>     v_min_ll = pd.concat([d["h1"]["V12_mag"], d["h2"]["V12_mag"], d["h3"]["V12_mag"]], axis=1).min(axis=1)
+>>     ax1.plot(dt, s_in_kva, color=col, linestyle=ls, lw=1.3, label=clabel)
+>>     ax2.plot(dt, v_min_ll, color=col, linestyle=ls, lw=1.3, label=clabel)
+>>
+>> ax1.set_ylabel("Transformer Apparent Power (kVA)")
+>> ax1.set_title("Coincident Transformer Apparent Power Across ZIP Load Models", loc="left", fontweight="bold")
+>> ax1.grid(True, linestyle="--", alpha=0.4)
+>> ax1.legend(loc="upper right", ncol=2, frameon=True)
+>>
+>> ax2.axhline(240.0 * 0.95, color="red", linestyle="--", lw=1.0, label="0.95 p.u. Lower Limit (228.0 V)")
+>> ax2.set_ylabel("Min Service Voltage V_12 (V L-L)")
+>> ax2.set_title("Minimum Service Line-to-Line Voltage Across ZIP Load Models (240 V Nominal)", loc="left", fontweight="bold")
+>> ax2.grid(True, linestyle="--", alpha=0.4)
+>> ax2.legend(loc="lower right", ncol=2, frameon=True)
+>> ax2.xaxis.set_major_formatter(time_fmt)
+>> ax2.set_xlabel("Time of Day (2025-09-01, PDT)")
+>>
+>> fig.tight_layout()
+>> fig.savefig(os.path.join(OUT_DIR, "fig5_task2_zip_comparison_profiles.png"))
+>> plt.close(fig)
+>>
+>> # --- FIGURE 6: ZIP Case Summary Metrics Bar Comparison ---
+>> fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.6))
+>> short_names = ["Const P\n(100% P)", "Const I\n(100% I)", "Const Z\n(100% Z)", "Mixed ZIP\n(40/30/30)"]
+>>
+>> # Panel 1: Peak Coincident Apparent Power (kVA)
+>> b = axes[0].bar(short_names, df_zip["Peak_Transformer_Input_kVA"], color=colors)
+>> axes[0].set_title("Peak Transformer Input (kVA)", fontweight="bold")
+>> axes[0].set_ylabel("Apparent Power (kVA)")
+>> axes[0].set_ylim(0, df_zip["Peak_Transformer_Input_kVA"].max() * 1.15)
+>> for bar in b:
+>>     h = bar.get_height()
+>>     axes[0].annotate(f"{h:.2f}", (bar.get_x() + bar.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.5)
+>>
+>> # Panel 2: Minimum Service Voltage (V L-L)
+>> b = axes[1].bar(short_names, df_zip["Min_Service_V_LL_V"], color=colors)
+>> axes[1].set_title("Minimum Service Voltage (V L-L)", fontweight="bold")
+>> axes[1].set_ylabel("Voltage (V)")
+>> axes[1].set_ylim(225, 241)
+>> axes[1].axhline(228.0, color="red", linestyle="--", lw=1.0, label="0.95 p.u. (228 V)")
+>> axes[1].legend(loc="lower right", fontsize=8)
+>> for bar in b:
+>>     h = bar.get_height()
+>>     axes[1].annotate(f"{h:.2f} V", (bar.get_x() + bar.get_width()/2, h), xytext=(0,3), textcoords="offset points", ha="center", fontsize=8.5)
+>>
+>> # Panel 3: Total Daily Service Energy (kWh)
+>> b = axes[2].bar(short_names, df_zip["Daily_Service_Energy_kWh"], color=colors)
+>> axes[2].set_title("Total Daily Service Energy (kWh)", fontweight="bold")
+>> axes[2].set_ylabel("Energy (kWh)")
+>> axes[2].set_ylim(0, df_zip["Daily_Service_Energy_kWh"].max() * 1.15)
+>> for bar in b:
+>>     h = bar.get_height()
+>>     axes[2].annotate(f"{h:.2f}", (bar.get_x() + bar.get_width()/2, h), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8.5)
+>>
+>> for ax in axes:
+>>     ax.grid(True, axis="y", linestyle="--", alpha=0.4)
+>>
+>> fig.tight_layout()
+>> fig.savefig(os.path.join(OUT_DIR, "fig6_task2_zip_summary_bars.png"))
+>> plt.close(fig)
+>>
+>> # ------------------------------------------------------------------------------
+>> # 7. WRITE & PRINT NUMERICAL REPORT FOR TASK 2 DELIVERABLES
+>> # ------------------------------------------------------------------------------
+>> report_lines = [
+>>     "=========================================================================================================",
+>>     "TASK 2 NUMERICAL VALIDATION, BOUNDARY CHECKS & ZIP COMPARISON SUMMARY",
+>>     "=========================================================================================================",
+>>     f"Voltage Check Convention: Line-to-Line voltage_12 (240.0 V nominal; 0.95-1.05p.u. = 228.0-252.0 V)",
+>>     f"                          Line-to-Neutral voltage_1 / voltage_2 (120.0 V nominal; 0.95-1.05 p.u. = 114.0-126.0 V)",
+>>     "",
+>>     "1. SOURCE-TO-SERVICE POWER & ENERGY BALANCE (CONSTANT POWER BASELINE)",
+>>     "---------------------------------------------------------------------------------------------------------",
+>>     f"  Transformer Input Energy (P_xfmr,in):          {E_xfmr_in_kWh:8.3f} kWh",
+>>     f"  Transformer Output Energy (P_xfmr,out):        {E_xfmr_out_kWh:8.3f} kWh",
+>>     f"  Sum of 3 Service Meters Energy (Sum P_house):  {E_services_kWh:8.3f} kWh",
+>>     f"    - Non-WH Household Input Energy (Profiles):  {E_nonwh_in_kWh:8.3f} kWh",
+>>     f"    - Explicit Water Heater Energy (3 Tanks):    {E_wh_total_kWh:8.3f} kWh",
+>>     f"  Transformer Real Power Losses (P_in - Sum P):  {E_xfmr_loss_kWh:8.3f} kWh (max residual vs GLD power_losses: {p_loss_err_W:.4e} W)",
+>>     f"  Coincidence Factor (Real Power):               {xfmr_peak_kW / sum_indiv_peaks_kW:.4f} ({xfmr_peak_kW:.3f} kW / {sum_indiv_peaks_kW:.3f} kW)",
+>>     f"  Coincidence Factor (Apparent Power):           {xfmr_peak_kVA / sum_indiv_peaks_kVA:.4f} ({xfmr_peak_kVA:.3f} kVA / {sum_indiv_peaks_kVA:.3f} kVA)",
+>>     "",
+>>     "2. INDIVIDUAL HOUSE PEAKS VS. COINCIDENT TRANSFORMER PEAK (CONSTANT POWER BASELINE)",
+>>     "---------------------------------------------------------------------------------------------------------",
+>>     df_peaks.to_string(index=False),
+>>     "",
+>>     "3. FOUR-CASE ZIP LOAD MODEL COMPARISON TABLE",
+>>     "---------------------------------------------------------------------------------------------------------",
+>>     df_zip.to_string(index=False),
+>>     "=========================================================================================================",
+>> ]
+>>
+>> report_text = "\n".join(report_lines)
+>> with open(os.path.join(OUT_DIR, "task2_numerical_report.txt"), "w", encoding="utf-8") as f:
+>>     f.write(report_text)
+>>
+>> print(report_text)
+>> print(f"\nSaved all 6 figures and 3 summary files into: {OUT_DIR}")
+>> '@
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> [System.IO.File]::WriteAllText("$PyDir\task2_analysis_and_plots.py", $pyCode)
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> python "$PyDir\task2_analysis_and_plots.py"
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> cd "C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> .\run_task2.ps1
+At C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder\run_task2.ps1:41 char:12
++ foreach ($c in$Cases) {
++            ~
+Missing 'in' after variable in foreach loop.
+At C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder\run_task2.ps1:41 char:21
++ foreach ($c in$Cases) {
++                     ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParseException
+    + FullyQualifiedErrorId : MissingInInForeach
+
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> cd "C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> (Get-Content ".\run_task2.ps1")-replace 'in\$Cases', 'in $Cases' | Set-Content ".\run_task2.ps1"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> .\run_task2.ps1
+
+Running case1_const_power (Constant Power (100% P))...
+
+WARNING  [INIT] : unable to access current process info, err code 87--job not added toprocess map
+WARNING  [INIT] : no processor available to avoid overloading--job not added to process map
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+
+ERROR    [2025-09-01 00:00:00 PDT] : recorder: property 'actual_kW' not found
+ERROR    [2025-09-01 00:00:00 PDT] : recorder 27 'actual_kW,power,temperature,water_demand' contains a property of waterheater 8 that is not found
+
+ERROR    [2025-09-01 00:00:00 PDT] : 2025-09-01 00:00:00 PDT: object recorder:27 stopped its clock (exec)!
+ERROR    [2025-09-01 00:00:00 PDT] : exec halted: synchronization failed
+FATAL    [2025-09-01 00:00:00 PDT] : shutdown after simulation stopped prematurely
+FATAL    [2025-09-01 00:00:00 PDT] : environment startup failed: No such file or directory
+GridLAB-D failed on task2_case1_const_power.glm with exit code 2
+At C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder\run_task2.ps1:331 char:9
++         throw "GridLAB-D failed on $GlmFile with exit code $LASTEXITC ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (GridLAB-D faile...ith exit code 2:St
+   ring) [], RuntimeException
+    + FullyQualifiedErrorId : GridLAB-D failed on task2_case1_const_power.glm with ex
+   it code 2
+
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> (Get-Content ".\run_task2.ps1")-replace 'actual_kW,power,temperature,water_demand', 'power,temperature,water_demand' | Set-Content ".\run_task2.ps1"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> .\run_task2.ps1
+
+Running case1_const_power (Constant Power (100% P))...
+
+WARNING  [INIT] : unable to access current process info, err code 87--job not added toprocess map
+WARNING  [INIT] : no processor available to avoid overloading--job not added to process map
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case1_const_power (Exit code: 0)
+
+Running case2_const_current (Constant Current (100% I))...
+
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case2_const_current (Exit code: 0)
+
+Running case3_const_impedance (Constant Impedance (100% Z))...
+
+WARNING  [INIT] : unable to access current process info, err code 87--job not added toprocess map
+WARNING  [INIT] : no processor available to avoid overloading--job not added to process map
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case3_const_impedance (Exit code: 0)
+
+Running case4_mixed_zip (Mixed ZIP (40% Z / 30% I / 30% P))...
+
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case4_mixed_zip (Exit code: 0)
+
+All 4 Task 2 ZIP simulation cases completed successfully!
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>

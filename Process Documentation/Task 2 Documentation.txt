@@ -1,0 +1,114 @@
+================================================================================
+PSU EE 5/430 - TERM PROJECT: LOADS MODELING USING GRIDLAB-D
+TASK 2 WRITTEN DOCUMENTATION, BOUNDARY DISCLOSURES & REPOSITORY README
+================================================================================
+
+1. INPUT PROFILES VS. SIMULATED SERVICE DEMAND (SECTION 3 OVERVIEW)
+--------------------------------------------------------------------------------
+Each residential service meter (house1_meter, house2_meter, house3_meter)
+measures the combined demand of a non-water-heating triplex_load and an
+explicit waterheater. The simulated service demand differs from the raw input
+profiles (house_profile_17.csv, house_profile_64.csv, house_profile_103.csv)
+for three reasons:
+
+  a) Addition of Explicit Water Heating:
+     The raw household profiles exclude water heating. Whenever a tank's
+     thermostat closes, the explicit waterheater adds approximately 4.5 kW
+     (nominal at 240 V) of resistive heating demand on top of the household
+     base profile (shown in fig1_task2_house_and_wh_profiles.png).
+
+  b) Lagging Power Factor & Reactive Power:
+     Raw household profiles specify nominal real power (P_nom in kW). Per
+     project specifications, each triplex_load operates at a 0.95 lagging
+     power factor (S_nom = P_nom * 1000 / 0.95 VA), introducing reactive power
+     Q_nom = P_nom * tan(arccos(0.95)) = 0.32868 * P_nom (in kVAR).
+
+  c) Voltage-Dependent Load Scaling (Cases 2-4):
+     In Constant Current, Constant Impedance, and Mixed ZIP cases, actual
+     electrical consumption scales with per-unit service voltage (V_pu < 1.0
+     under load), causing simulated demand to deviate from nominal input values.
+
+
+2. WATER-HEATER THERMAL-ELECTRICAL DYNAMICS (SECTION 3.1)
+--------------------------------------------------------------------------------
+All three houses use identical explicit waterheater objects (50.0 gal tank,
+120.0 deg F setpoint, 2.0 deg F thermostat deadband, 4.5 kW heating element,
+60.0 deg F inlet water temperature, tank UA = 3.3 Btu/(h*deg F), indoor
+location, and 120.0 deg F initial tank temperature).
+
+As shown in fig2_task2_water_heater_physics.png:
+  - Hot-water draws (water_demand in gpm) replace 120.0 deg F tank water with
+    60.0 deg F cold inlet water, while ambient heat loss through tank UA
+    causes gradual standby cooling.
+  - While tank temperature remains inside the 118.0-120.0 deg F deadband,
+    electrical demand is 0 kW.
+  - Once cumulative draws or standby losses depress tank temperature below
+    118.0 deg F (T_setpoint - deadband), the thermostat closes and energizes
+    the 4.5 kW heating element until tank temperature recovers to 120.0 deg F.
+
+
+3. MEASUREMENT BOUNDARIES, VOLTAGE/CURRENT CONVENTIONS & BALANCES (SECTION 3.1)
+--------------------------------------------------------------------------------
+  a) Chosen Measurement Boundary & Zero-Upstream-Line Disclosure:
+     The measurement boundary spans from the shared transformer primary
+     terminals (shared_xfmr.power_in) to the three residential service meters
+     (house1_meter, house2_meter, house3_meter). No extra upstream distribution
+     lines or intermediate transformers exist inside this boundary, and all
+     three host house shells have HVAC and implicit end-use loads disabled
+     (0 W verified). Consequently, the real-power difference:
+       P_loss(t) = P_xfmr,in(t) - [P_house1(t) + P_house2(t) + P_house3(t)]
+     equals the internal series impedance losses of shared_xfmr
+     (verified in fig3_task2_source_to_service_balance.png).
+
+  b) Reactive Power (Q) Balance & Transformer X/R Ratio:
+     Because the baseline transformer impedance is Z = 0.01 + j0.06 p.u.
+     (X/R = 6), reactive power losses across the transformer
+     (Q_xfmr,in - Sum Q_service) are approximately six times larger than the
+     real-power losses (I^2 * X vs. I^2 * R).
+
+  c) Voltage & Current Measurement Conventions:
+     - Line-to-Line Voltage Check: Monitored via voltage_12 at each
+       triplex_meter (240.0 V nominal; 0.95-1.05 p.u. = 228.0-252.0 V).
+     - Line-to-Neutral Voltage Check: Monitored via voltage_1 and voltage_2
+       at each triplex_meter (120.0 V nominal; 0.95-1.05 p.u. = 114.0-126.0 V).
+     - Current Measurements: Recorded at the transformer primary
+       (current_in_A at 7.2 kV) and at the secondary/service conductors
+       (measured_current_1, measured_current_2, measured_current_N). Because
+       loads are connected across phases 1 and 2 (12), neutral current
+       measured_current_N remains 0.0 A.
+
+  d) Non-Coincident vs. Coincident Peaks:
+     Individual house peak demands occur at different times of the day
+     (fig4_task2_coincident_vs_noncoincident.png). Therefore, the coincident
+     transformer peak demand is strictly lower than the sum of the three
+     individual non-coincident house peaks (coincidence factor < 1.0).
+
+
+4. FOUR-CASE ZIP LOAD COMPARISON & INTERPRETATION (SECTIONS 3.2 & 3.3)
+--------------------------------------------------------------------------------
+The four simulation cases modify only the ZIP fractions of the three
+triplex_load objects while keeping the network, water-draw profiles, water
+heaters, initial conditions, and 0.95 lagging power factor fixed:
+  - Case 1: Constant Power     (0% Z /  0% I / 100% P)
+  - Case 2: Constant Current   (0% Z / 100% I /  0% P)
+  - Case 3: Constant Impedance (100% Z / 0% I /  0% P)
+  - Case 4: Mixed ZIP          (40% Z / 30% I / 30% P)
+
+Physical Explanation of Observed Differences (fig5 & fig6):
+  - Under load, current flowing through the transformer impedance causes a
+    voltage drop at the secondary bus (V_pu < 1.0).
+  - Constant Power (P proportional to V^0) maintains full nominal real and
+    reactive demand regardless of voltage sag, drawing higher current and
+    producing the lowest minimum service voltage, highest peak coincident kVA,
+    and highest daily energy consumption.
+  - Constant Current (P proportional to V^1) reduces household real and
+    reactive demand linearly with per-unit voltage during under-voltage
+    periods, lowering peak kVA and daily energy relative to Constant Power.
+  - Constant Impedance (P proportional to V^2) reduces household demand
+    quadratically with per-unit voltage, providing the strongest natural load
+    relief, highest minimum service voltage, lowest peak kVA, and lowest
+    daily energy.
+  - Mixed ZIP (40% Z / 30% I / 30% P) exhibits intermediate behavior between
+    Constant Power and Constant Current.
+  - Secondary Water-Heater Effect: Because the explicit waterheater models
+    a resistive heating element (P_wh proportional to V^2 when

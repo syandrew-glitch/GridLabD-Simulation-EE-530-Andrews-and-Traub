@@ -1,0 +1,21 @@
+[primary_source]  (SWING Node, 7.2 kV L-N, Phase AN)
+       │
+       ▼
+┌──────────────────────────────────────────────────────────┐
+│  shared_xfmr (SINGLE_PHASE_CENTER_TAPPED, Phase AS)      │
+│  7.2 kV Primary  ──►  120 V / 240 V Split-Phase Secondary│
+└──────────────────────────────────────────────────────────┘
+       │
+       ▼
+[xfmr_secondary]  (triplex_node, 120 V L-N / 240 V L-L, Phase AS)
+       ├──────────────────────────┬──────────────────────────┐
+       ▼                          ▼                          ▼
+[house1_meter]             [house2_meter]             [house3_meter]
+ (triplex_meter)            (triplex_meter)            (triplex_meter)
+   ├──► house1_load           ├──► house2_load           ├──► house3_load
+   │    (triplex_load:        │    (triplex_load:        │    (triplex_load:
+   │     Profile #17, VA)     │     Profile #64, VA)     │     Profile #103, VA)
+   └──► house1_wh             └──► house2_wh             └──► house3_wh
+        (waterheater:              (waterheater:              (waterheater:
+         Draw #17, gpm)             Draw #64, gpm)             Draw #103, gpm)
+        [in zero-load shell]       [in zero-load shell]       [in zero-load shell]

@@ -1,0 +1,49 @@
+================================================================================
+PSU EE 5/430 - TASK 3 TRANSFORMER SIZING & VERIFICATION REPORT
+================================================================================
+
+1. SIZING BASIS & STARTING CANDIDATE SELECTION (SECTION 4.1)
+--------------------------------------------------------------------------------
+  - Worst-Case Coincident Primary Demand (Task 2): 11.1356 kVA (Case 1: Constant Power)
+  - Standard Single-Phase Pole-Mounted Ratings Evaluated: 25 kVA (Baseline), 15 kVA, 10 kVA
+  - Starting / Selected Candidate: 15 kVA (smallest standard rating >= 11.17 kVA)
+  - Next Smaller Candidate Tested: 10 kVA
+
+2. CANDIDATE COMPARISON & VERIFICATION TABLE (SECTIONS 4.2 & 4.3)
+--------------------------------------------------------------------------------
+Candidate                            Role                            ZIP_Case Convergence  Peak_Input_kW  Peak_Input_kVAR  Peak_Input_kVA      Peak_Timestamp  Peak_Loading_Pct  Operating_Margin_Pct  Min_Service_V12_V  Min_Service_V12_pu  Max_Service_V12_V  Min_Service_VLN_V  Max_Service_VLN_V  Overload_Duration_Min                                     First_Limiting_Condition Status
+    25kVA     Baseline Reference (25 kVA)     Case 1: Constant Power (100% P)   CONVERGED        11.1208           1.0186         11.1674 2025-09-01 02:42:00             44.67                 55.33            238.429              0.9935            239.679            119.215            119.840                      0                                      None (All Criteria Met)   PASS
+    25kVA     Baseline Reference (25 kVA)   Case 2: Constant Current (100% I)   CONVERGED        11.1114           0.9886         11.1553 2025-09-01 02:41:00             44.62                 55.38            238.433              0.9935            239.681            119.217            119.841                      0                                      None (All Criteria Met)   PASS
+    25kVA     Baseline Reference (25 kVA) Case 3: Constant Impedance (100% Z)   CONVERGED        11.0928           1.0077         11.1385 2025-09-01 02:42:00             44.55                 55.45            238.438              0.9935            239.680            119.219            119.840                      0                                      None (All Criteria Met)   PASS
+    25kVA     Baseline Reference (25 kVA)     Case 4: Mixed ZIP (40Z/30I/30P)   CONVERGED        11.1053           1.0126         11.1514 2025-09-01 02:42:00             44.61                 55.39            238.434              0.9935            239.680            119.217            119.840                      0                                      None (All Criteria Met)   PASS
+    15kVA     Selected Candidate (15 kVA)     Case 1: Constant Power (100% P)   CONVERGED        11.0691           1.2153         11.1356 2025-09-01 02:42:00             74.24                 25.76            237.292              0.9887            239.464            118.646            119.732                      0                                      None (All Criteria Met)   PASS
+    15kVA     Selected Candidate (15 kVA)   Case 2: Constant Current (100% I)   CONVERGED        11.0565           1.1658         11.1178 2025-09-01 02:41:00             74.12                 25.88            237.304              0.9888            239.470            118.652            119.735                      0                                      None (All Criteria Met)   PASS
+    15kVA     Selected Candidate (15 kVA) Case 3: Constant Impedance (100% Z)   CONVERGED        11.0215           1.1949         11.0861 2025-09-01 02:42:00             73.91                 26.09            237.317              0.9888            239.467            118.658            119.733                      0                                      None (All Criteria Met)   PASS
+    15kVA     Selected Candidate (15 kVA)     Case 4: Mixed ZIP (40Z/30I/30P)   CONVERGED        11.0428           1.2040         11.1082 2025-09-01 02:42:00             74.05                 25.95            237.306              0.9888            239.467            118.653            119.733                      0                                      None (All Criteria Met)   PASS
+    10kVA Next Smaller Candidate (10 kVA)     Case 1: Constant Power (100% P)   CONVERGED        10.9970           1.4576         11.0932 2025-09-01 02:42:00            110.93                -10.93            235.771              0.9824            239.194            117.885            119.597                      2 Loading=110.89% (11.09 kVA > 10.0 kVA) @ 2025-09-01 02:41:00   FAIL
+    10kVA Next Smaller Candidate (10 kVA)   Case 2: Constant Current (100% I)   CONVERGED        10.9810           1.3832         11.0678 2025-09-01 02:41:00            110.68                -10.68            235.801              0.9825            239.206            117.901            119.603                      2 Loading=110.68% (11.07 kVA > 10.0 kVA) @ 2025-09-01 02:41:00   FAIL
+    10kVA Next Smaller Candidate (10 kVA) Case 3: Constant Impedance (100% Z)   CONVERGED        10.9245           1.4227         11.0168 2025-09-01 02:42:00            110.17                -10.17            235.832              0.9826            239.199            117.916            119.600                      2 Loading=110.13% (11.01 kVA > 10.0 kVA) @ 2025-09-01 02:41:00   FAIL
+    10kVA Next Smaller Candidate (10 kVA)     Case 4: Mixed ZIP (40Z/30I/30P)   CONVERGED        10.9604           1.4201         11.0520 2025-09-01 02:41:00            110.52                -10.52            235.805              0.9825            239.200            117.902            119.600                      2 Loading=110.52% (11.05 kVA > 10.0 kVA) @ 2025-09-01 02:41:00   FAIL
+
+3. ENGINEERING RECOMMENDATION & METHODOLOGICAL DISCLOSURES
+--------------------------------------------------------------------------------
+  - Recommended Transformer Rating: 15 kVA, 7.2 kV / 120-240 V Single-Phase Center-Tapped
+  - Worst-Case Peak Loading (15 kVA): 74.24% (11.1356 kVA), providing a 25.76% (3.8644 kVA) operating margin.
+  - Voltage Compliance (15 kVA): All service voltages remain well inside 0.95-1.05 p.u. (228.0-252.0 V L-L; min observed = 237.292 V).
+  - Next Smaller Candidate (10 kVA): Fails the 100% nameplate apparent-power limit across all
+    four ZIP cases during the early-morning coincident water-heater + household demand peak,
+    even though service voltages remain above 228.0 V (0.95 p.u.).
+  - Interval Convention & Thermal Note: Overload duration is counted in discrete 1-minute
+    intervals (1,440 samples/day). Nameplate exceedance indicates a sizing criterion violation
+    and is not a thermal hotspot or insulation life-loss calculation.
+  - Scope Limitation: This recommendation applies strictly to the simulated 24-hour September
+    day with space HVAC disabled and no multi-year load growth allowance.
+
+4. GENERATED ARTIFACTS IN PYTHON SCRIPT AND OUTPUTS
+--------------------------------------------------------------------------------
+  - fig1_task3_candidate_loading_comparison.png
+  - fig2_task3_candidate_voltage_comparison.png
+  - fig3_task3_summary_bars_and_margins.png
+  - task3_candidate_comparison_table.csv
+  - task3_numerical_report.txt
+================================================================================

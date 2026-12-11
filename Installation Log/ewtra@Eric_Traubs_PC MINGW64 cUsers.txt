@@ -1,0 +1,321 @@
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ ^C
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ cmake --build . -j8
+[  1%] Built target dl
+[ 12%] Built target blas
+[ 13%] Built target jsoncpp_static
+[ 13%] Built target jsoncpp_object
+[ 13%] Building CXX object assert/CMakeFiles/assert.dir/gld_assert.cpp.obj
+[ 13%] Building CXX object climate/CMakeFiles/climate.dir/climate.cpp.obj
+[ 15%] Building CXX object commercial/CMakeFiles/commercial.dir/hvac.cpp.obj
+[ 15%] Building CXX object market/CMakeFiles/market.dir/auction.cpp.obj
+[ 15%] Building CXX object mysql/CMakeFiles/mysql.dir/init.cpp.obj
+[ 16%] Building CXX object optimize/CMakeFiles/optimize.dir/init.cpp.obj
+[ 17%] Building CXX object reliability/CMakeFiles/reliability.dir/eventgen.cpp.obj
+[ 17%] Building CXX object residential/CMakeFiles/residential.dir/appliance.cpp.obj
+In file included from C:/Users/ewtra/gridlab-d/cmake-build/headers/gld_complex.h:28,
+                 from C:\Users\ewtra\gridlab-d\assert\gld_assert.cpp:11:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\market\auction.cpp:15:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\mysql\init.cpp:65:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\commercial\hvac.h:9,
+                 from C:\Users\ewtra\gridlab-d\commercial\hvac.cpp:9:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\climate\climate.cpp:22:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\optimize\init.cpp:9:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+mingw32-make[2]: *** [mysql\CMakeFiles\mysql.dir\build.make:109: mysql/CMakeFiles/mysql.dir/init.cpp.obj] Error 1
+mingw32-make[2]: *** [assert\CMakeFiles\assert.dir\build.make:79: assert/CMakeFiles/assert.dir/gld_assert.cpp.obj] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3342: mysql/CMakeFiles/mysql.dir/all] Error 2
+mingw32-make[1]: *** Waiting for unfinished jobs....
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3147: assert/CMakeFiles/assert.dir/all] Error 2
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\residential\residential.h:9,
+                 from C:\Users\ewtra\gridlab-d\residential\residential_enduse.h:12,
+                 from C:\Users\ewtra\gridlab-d\residential\appliance.h:8,
+                 from C:\Users\ewtra\gridlab-d\residential\appliance.cpp:5:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+mingw32-make[2]: *** [commercial\CMakeFiles\commercial.dir\build.make:79: commercial/CMakeFiles/commercial.dir/hvac.cpp.obj] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3211: commercial/CMakeFiles/commercial.dir/all] Error 2
+mingw32-make[2]: *** [market\CMakeFiles\market.dir\build.make:79: market/CMakeFiles/market.dir/auction.cpp.obj] Error 1
+mingw32-make[2]: *** Waiting for unfinished jobs....
+[ 17%] Building CXX object climate/CMakeFiles/climate.dir/csv_reader.cpp.obj
+[ 18%] Building CXX object market/CMakeFiles/market.dir/bid.cpp.obj
+[ 18%] Building CXX object optimize/CMakeFiles/optimize.dir/main.cpp.obj
+[ 18%] Building CXX object reliability/CMakeFiles/reliability.dir/init.cpp.obj
+mingw32-make[2]: *** [climate\CMakeFiles\climate.dir\build.make:79: climate/CMakeFiles/climate.dir/climate.cpp.obj] Error 1
+mingw32-make[2]: *** Waiting for unfinished jobs....
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\reliability\eventgen.h:16,
+                 from C:\Users\ewtra\gridlab-d\reliability\eventgen.cpp:31:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+mingw32-make[2]: *** [optimize\CMakeFiles\optimize.dir\build.make:79: optimize/CMakeFiles/optimize.dir/init.cpp.obj] Error 1
+mingw32-make[2]: *** Waiting for unfinished jobs....
+[ 19%] Building CXX object residential/CMakeFiles/residential.dir/clotheswasher.cpp.obj
+[ 19%] Building CXX object reliability/CMakeFiles/reliability.dir/main.cpp.obj
+mingw32-make[2]: *** [residential\CMakeFiles\residential.dir\build.make:79: residential/CMakeFiles/residential.dir/appliance.cpp.obj] Error 1
+mingw32-make[2]: *** Waiting for unfinished jobs....
+[ 19%] Building CXX object reliability/CMakeFiles/reliability.dir/metrics.cpp.obj
+mingw32-make[2]: *** [reliability\CMakeFiles\reliability.dir\build.make:79: reliability/CMakeFiles/reliability.dir/eventgen.cpp.obj] Error 1
+mingw32-make[2]: *** Waiting for unfinished jobs....
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\market\bid.h:3,
+                 from C:\Users\ewtra\gridlab-d\market\bid.cpp:1:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\climate\climate.h:15,
+                 from C:\Users\ewtra\gridlab-d\climate\csv_reader.h:12,
+                 from C:\Users\ewtra\gridlab-d\climate\csv_reader.cpp:8:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\reliability\init.cpp:10:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\residential\residential.h:9,
+                 from C:\Users\ewtra\gridlab-d\residential\clotheswasher.h:13,
+                 from C:\Users\ewtra\gridlab-d\residential\clotheswasher.cpp:26:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+mingw32-make[2]: *** [market\CMakeFiles\market.dir\build.make:94: market/CMakeFiles/market.dir/bid.cpp.obj] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3310: market/CMakeFiles/market.dir/all] Error 2
+mingw32-make[2]: *** [climate\CMakeFiles\climate.dir\build.make:94: climate/CMakeFiles/climate.dir/csv_reader.cpp.obj] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3179: climate/CMakeFiles/climate.dir/all] Error 2
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\optimize\main.cpp:20:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\reliability\metrics.cpp:13:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+mingw32-make[2]: *** [residential\CMakeFiles\residential.dir\build.make:94: residential/CMakeFiles/residential.dir/clotheswasher.cpp.obj] Error 1
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h: At global scope:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3474: residential/CMakeFiles/residential.dir/all] Error 2
+mingw32-make[2]: *** [reliability\CMakeFiles\reliability.dir\build.make:94: reliability/CMakeFiles/reliability.dir/init.cpp.obj] Error 1
+In file included from C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:92,
+                 from C:\Users\ewtra\gridlab-d\reliability\main.cpp:21:
+C:/Users/ewtra/gridlab-d/gldcore/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h: At global scope:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+mingw32-make[2]: *** [reliability\CMakeFiles\reliability.dir\build.make:124: reliability/CMakeFiles/reliability.dir/metrics.cpp.obj] Error 1
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+mingw32-make[2]: *** [optimize\CMakeFiles\optimize.dir\build.make:94: optimize/CMakeFiles/optimize.dir/main.cpp.obj] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3374: optimize/CMakeFiles/optimize.dir/all] Error 2
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+mingw32-make[2]: *** [reliability\CMakeFiles\reliability.dir\build.make:109: reliability/CMakeFiles/reliability.dir/main.cpp.obj] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3442: reliability/CMakeFiles/reliability.dir/all] Error 2
+mingw32-make: *** [Makefile:155: all] Error 2
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ cmake --install .
+-- Install configuration: ""
+-- Up-to-date: C:/gridlab-d/bin/gridlabd.sh
+-- Up-to-date: C:/gridlab-d/bin/gridlabd.bat
+-- Up-to-date: C:/gridlab-d/include/class.h
+-- Up-to-date: C:/gridlab-d/include/gld_complex.h
+-- Up-to-date: C:/gridlab-d/include/debug.h
+-- Up-to-date: C:/gridlab-d/include/enduse.h
+-- Up-to-date: C:/gridlab-d/include/exception.h
+-- Up-to-date: C:/gridlab-d/include/loadshape.h
+-- Up-to-date: C:/gridlab-d/include/lock.h
+-- Up-to-date: C:/gridlab-d/include/module.h
+-- Up-to-date: C:/gridlab-d/include/object.h
+-- Up-to-date: C:/gridlab-d/include/property.h
+-- Up-to-date: C:/gridlab-d/include/schedule.h
+-- Up-to-date: C:/gridlab-d/include/test.h
+-- Up-to-date: C:/gridlab-d/include/build.h
+-- Up-to-date: C:/gridlab-d/include/version.h
+-- Up-to-date: C:/gridlab-d/share/tzinfo.txt
+-- Up-to-date: C:/gridlab-d/share/unitfile.txt
+-- Up-to-date: C:/gridlab-d/share/about.htm
+-- Up-to-date: C:/gridlab-d/share/COPYRIGHT
+-- Up-to-date: C:/gridlab-d/share/debugger.conf
+-- Up-to-date: C:/gridlab-d/share/eula.htm
+-- Up-to-date: C:/gridlab-d/share/favicon.ico
+-- Up-to-date: C:/gridlab-d/share/gnuplot.conf
+-- Up-to-date: C:/gridlab-d/share/gridlabd.conf
+-- Up-to-date: C:/gridlab-d/share/gridlabd.css
+-- Up-to-date: C:/gridlab-d/share/gridlabd.h
+-- Up-to-date: C:/gridlab-d/share/gridlabd.htm
+-- Up-to-date: C:/gridlab-d/share/gridlabd.jpg
+-- Up-to-date: C:/gridlab-d/share/gridlabd.js
+-- Up-to-date: C:/gridlab-d/share/gridlabd.syn
+-- Up-to-date: C:/gridlab-d/share/LICENSE
+-- Up-to-date: C:/gridlab-d/share/mingw.conf
+-- Up-to-date: C:/gridlab-d/share/STATUS
+-- Up-to-date: C:/gridlab-d/share/capacitor_b.png
+-- Up-to-date: C:/gridlab-d/share/capacitor_g.png
+-- Up-to-date: C:/gridlab-d/share/capacitor_k.png
+-- Up-to-date: C:/gridlab-d/share/capacitor_r.png
+-- Up-to-date: C:/gridlab-d/share/load_b.png
+-- Up-to-date: C:/gridlab-d/share/load_g.png
+-- Up-to-date: C:/gridlab-d/share/load_k.png
+-- Up-to-date: C:/gridlab-d/share/load_r.png
+-- Up-to-date: C:/gridlab-d/share/meter_g.png
+-- Up-to-date: C:/gridlab-d/share/node_b.png
+-- Up-to-date: C:/gridlab-d/share/node_g.png
+-- Up-to-date: C:/gridlab-d/share/node_k.png
+-- Up-to-date: C:/gridlab-d/share/node_r.png
+-- Up-to-date: C:/gridlab-d/share/regulator_b.png
+-- Up-to-date: C:/gridlab-d/share/regulator_g.png
+-- Up-to-date: C:/gridlab-d/share/regulator_k.png
+-- Up-to-date: C:/gridlab-d/share/regulator_r.png
+-- Up-to-date: C:/gridlab-d/share/switch_b.png
+-- Up-to-date: C:/gridlab-d/share/switch_g.png
+-- Up-to-date: C:/gridlab-d/share/switch_k.png
+-- Up-to-date: C:/gridlab-d/share/switch_r.png
+-- Up-to-date: C:/gridlab-d/share/transformer_b.png
+-- Up-to-date: C:/gridlab-d/share/transformer_g.png
+-- Up-to-date: C:/gridlab-d/share/transformer_k.png
+-- Up-to-date: C:/gridlab-d/share/transformer_r.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_b.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_g.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_k.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_r.png
+-- Up-to-date: C:/gridlab-d/share/climate_csvreader_example.glm
+-- Up-to-date: C:/gridlab-d/share/collector_example.glm
+-- Up-to-date: C:/gridlab-d/share/diesel_deltamode_load_player_A.csv
+-- Up-to-date: C:/gridlab-d/share/diesel_deltamode_load_player_B.csv
+-- Up-to-date: C:/gridlab-d/share/diesel_deltamode_load_player_C.csv
+-- Up-to-date: C:/gridlab-d/share/house_HVAC_example.glm
+-- Up-to-date: C:/gridlab-d/share/IEEE_13_Node_Test_Feeder.glm
+-- Up-to-date: C:/gridlab-d/share/IEEE_13_Node_With_Houses.glm
+-- Up-to-date: C:/gridlab-d/share/passive_controller_example.glm
+-- Up-to-date: C:/gridlab-d/share/random_fault_generator_example.glm
+-- Up-to-date: C:/gridlab-d/share/residential_zipload_example.glm
+-- Up-to-date: C:/gridlab-d/share/Standard_Weather.csv
+-- Up-to-date: C:/gridlab-d/share/subsecond_diesel_generator_example.glm
+-- Up-to-date: C:/gridlab-d/share/taxonomy_feeder_R1-12.47-1.glm
+-- Up-to-date: C:/gridlab-d/share/transactive_controller_example.glm
+-- Up-to-date: C:/gridlab-d/share/WA-Seattle.tmy2
+-- Up-to-date: C:/gridlab-d/share/WA-Yakima.tmy2
+-- Up-to-date: C:/gridlab-d/share/waterheater_example.glm
+-- Up-to-date: C:/gridlab-d/share/weather.csv
+-- Up-to-date: C:/gridlab-d/share/wind_turbine_example.glm
+-- Up-to-date: C:/gridlab-d/share/gridlabd.htm
+-- Up-to-date: C:/gridlab-d/share/doc/COPYRIGHT
+-- Up-to-date: C:/gridlab-d/share/doc/LICENSE
+CMake Error at cmake_install.cmake:152 (file):
+  file INSTALL cannot find
+  "C:/Users/ewtra/gridlab-d/cmake-build/bin/assert.dll": No error.
+
+
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ /c/gridlab-d/bin/gridlabd.exe --version
+-bash: /c/gridlab-d/bin/gridlabd.exe: No such file or directory
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$

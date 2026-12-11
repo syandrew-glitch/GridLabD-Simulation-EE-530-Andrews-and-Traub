@@ -1,0 +1,9 @@
+Metric,Value_kW,Value_kVAR,Value_kVA,Timestamp
+House 1 Non-Coincident Peak (Profile #17),5.17102,0.235113,5.1763622326078575,2025-09-01 21:00:00
+House 2 Non-Coincident Peak (Profile #64),5.92266,0.483949,5.94239918805536,2025-09-01 07:27:00
+House 3 Non-Coincident Peak (Profile #103),5.485930000000001,0.340411,5.4964813848334835,2025-09-01 07:15:00
+Sum of Non-Coincident House Peaks,16.57961,1.059473,16.6152428054967,Non-Coincident
+Coincident Transformer Primary Peak,11.12084966566042,1.018589943883457,11.1674,2025-09-01 02:42:00
+Transformer Coincidence Factor (Coincident / Sum Non-Coincident),,,0.67211777346435,2025-09-01 02:42:00
+Max Real Power Balance Residual |(P_in - Sum P_serv) - P_loss| (kW),2.970375675621917e-05,,,Full 24h
+Max Reactive Power Balance Residual |(Q_in - Sum Q_serv) - Q_loss| (kVAR),,1.1511475692477235e-05,,Full 24h

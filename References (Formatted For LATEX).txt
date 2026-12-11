@@ -1,0 +1,29 @@
+@misc{psu_ee530_project,
+  author       = {{Portland State University ECE Power Lab}},
+  title        = {{EE 5/430 Term Project: Loads Modeling Using GridLAB-D (Household Demand and Water-Draw Profiles)}},
+  year         = {2026},
+  howpublished = {Course Project Package, Department of Electrical \& Computer Engineering, Portland State University}
+}
+
+@techreport{chassin2014gridlabd,
+  author      = {D. P. Chassin and J. C. Fuller and N. Djilali},
+  title       = {{GridLAB-D: An Agent-Based Simulation Framework for Smart Grids}},
+  institution = {Pacific Northwest National Laboratory (PNNL)},
+  year        = {2014},
+  note        = {Software Release 5.3.0-20095, U.S. Department of Energy}
+}
+
+@standard{ansi_c84_1,
+  title        = {{American National Standard for Electric Power Systems and Equipment---Voltage Ratings (60 Hertz)}},
+  organization = {American National Standards Institute (ANSI)},
+  number       = {ANSI C84.1},
+  year         = {2020}
+}
+
+@book{kersting2017distribution,
+  author    = {W. H. Kersting},
+  title     = {{Distribution System Modeling and Analysis}},
+  edition   = {4th},
+  publisher = {CRC Press},
+  year      = {2017}
+}

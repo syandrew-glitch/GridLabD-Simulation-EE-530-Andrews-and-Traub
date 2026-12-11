@@ -1,0 +1,36 @@
+================================================================================
+PSU EE 5/430 - TASK 2 NUMERICAL SIMULATION & VALIDATION REPORT
+================================================================================
+
+1. BASELINE (CASE 1: CONSTANT POWER) VALIDATION & PEAK SUMMARY
+--------------------------------------------------------------------------------
+                                                                   Metric  Value_kW  Value_kVAR  Value_kVA           Timestamp
+                                House 1 Non-Coincident Peak (Profile #17)   5.17102    0.235113   5.176362 2025-09-01 21:00:00
+                                House 2 Non-Coincident Peak (Profile #64)   5.92266    0.483949   5.942399 2025-09-01 07:27:00
+                               House 3 Non-Coincident Peak (Profile #103)   5.48593    0.340411   5.496481 2025-09-01 07:15:00
+                                        Sum of Non-Coincident House Peaks  16.57961    1.059473  16.615243      Non-Coincident
+                                      Coincident Transformer Primary Peak  11.12085    1.018590  11.167400 2025-09-01 02:42:00
+         Transformer Coincidence Factor (Coincident / Sum Non-Coincident)       NaN         NaN   0.672118 2025-09-01 02:42:00
+      Max Real Power Balance Residual |(P_in - Sum P_serv) - P_loss| (kW)   0.00003         NaN        NaN            Full 24h
+Max Reactive Power Balance Residual |(Q_in - Sum Q_serv) - Q_loss| (kVAR)       NaN    0.000012        NaN            Full 24h
+
+2. FOUR-CASE ZIP LOAD MODEL COMPARISON SUMMARY
+--------------------------------------------------------------------------------
+                               Case  Peak_Coincident_kW  Peak_Coincident_kVAR  Peak_Coincident_kVA      Peak_Timestamp  Peak_Xfmr_Loading_Pct_of_25kVA  Min_Service_V12_V  Min_Service_V12_pu  Max_Service_V12_V  Min_Service_VLN_V  Max_Service_VLN_V  Max_Primary_Current_A  Max_Secondary_Leg_Current_A  Max_Secondary_Neutral_Current_A  Daily_Total_Energy_kWh  Daily_Reactive_Energy_kVARh  Daily_Xfmr_Energy_Loss_kWh  Daily_WH_Total_Energy_kWh
+    Case 1: Constant Power (100% P)             11.1208                1.0186              11.1674 2025-09-01 02:42:00                           44.67            238.429              0.9935            239.679            119.215            119.840                  1.551                       46.531                              0.0                  52.567                       14.884                      0.0691                       8.55
+  Case 2: Constant Current (100% I)             11.1114                0.9886              11.1553 2025-09-01 02:41:00                           44.62            238.433              0.9935            239.681            119.217            119.841                  1.549                       46.480                              0.0                  52.454                       14.840                      0.0689                       8.55
+Case 3: Constant Impedance (100% Z)             11.0928                1.0077              11.1385 2025-09-01 02:42:00                           44.55            238.438              0.9935            239.680            119.219            119.840                  1.547                       46.410                              0.0                  52.339                       14.806                      0.0686                       8.55
+    Case 4: Mixed ZIP (40Z/30I/30P)             11.1053                1.0126              11.1514 2025-09-01 02:42:00                           44.61            238.434              0.9935            239.680            119.217            119.840                  1.549                       46.464                              0.0                  52.442                       14.839                      0.0688                       8.55
+
+3. GENERATED ARTIFACTS IN PYTHON SCRIPT AND OUTPUTS
+--------------------------------------------------------------------------------
+  - fig1_task2_house_and_wh_profiles.png
+  - fig2_task2_water_heater_physics.png
+  - fig3_task2_source_to_service_balance.png
+  - fig4_task2_coincident_vs_noncoincident.png
+  - fig5_task2_zip_comparison_profiles.png
+  - fig6_task2_zip_summary_bars.png
+  - task2_validation_and_peaks_summary.csv
+  - task2_zip_comparison_table.csv
+  - task2_numerical_report.txt
+================================================================================

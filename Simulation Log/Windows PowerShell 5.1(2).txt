@@ -1,0 +1,609 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\ewtra> cd "C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> $glmCode = @'
+>> // =========================================================================
+>> // EE 5/430 Term Project - Task 1: Three-House Residential Model
+>> // Software: GridLAB-D 5.3.0 (64-bit Windows Release)
+>> // Simulation Window: 2025-09-01 00:00:00 to 2025-09-02 00:00:00 (24 hours)
+>> // =========================================================================
+>>
+>> clock {
+>>     timezone PST+8PDT;
+>>     starttime '2025-09-01 00:00:00';
+>>     stoptime '2025-09-02 00:00:00';
+>> }
+>>
+>> module powerflow {
+>>     solver_method NR;
+>> };
+>> module residential {
+>>     implicit_enduses NONE;
+>> };
+>> module tape;
+>>
+>> // -------------------------------------------------------------------------
+>> // 1. PRIMARY FEEDER SOURCE & SHARED CENTER-TAPPED TRANSFORMER
+>> // -------------------------------------------------------------------------
+>> object node {
+>>     name primary_source;
+>>     phases AN;
+>>     bustype SWING;
+>>     nominal_voltage 7200.0;
+>> }
+>>
+>> object transformer_configuration {
+>>     name shared_xfmr_config;
+>>     connect_type SINGLE_PHASE_CENTER_TAPPED;
+>>     install_type POLETOP;
+>>     power_rating 25.0 kVA;
+>>     powerA_rating 25.0 kVA;
+>>     primary_voltage 7200.0 V;
+>>     secondary_voltage 120.0 V;
+>>     impedance 0.01+0.06j;
+>> }
+>>
+>> object transformer {
+>>     name shared_xfmr;
+>>     phases AS;
+>>     from primary_source;
+>>     to xfmr_secondary;
+>>     configuration shared_xfmr_config;
+>> }
+>>
+>> object triplex_node {
+>>     name xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 2. HOUSE 1 SERVICE (Profiles #17)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house1_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house1_load;
+>>     parent house1_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 1.0;
+>>     current_fraction_12 0.0;
+>>     impedance_fraction_12 0.0;
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_17_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house1_shell;
+>>     parent house1_meter;
+>>     heating_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     implicit_enduses NONE;
+>>
+>>     object waterheater {
+>>         name house1_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_17.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 3. HOUSE 2 SERVICE (Profiles #64)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house2_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house2_load;
+>>     parent house2_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 1.0;
+>>     current_fraction_12 0.0;
+>>     impedance_fraction_12 0.0;
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_64_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house2_shell;
+>>     parent house2_meter;
+>>     heating_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     implicit_enduses NONE;
+>>
+>>     object waterheater {
+>>         name house2_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_64.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 4. HOUSE 3 SERVICE (Profiles #103)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house3_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house3_load;
+>>     parent house3_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 1.0;
+>>     current_fraction_12 0.0;
+>>     impedance_fraction_12 0.0;
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_103_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house3_shell;
+>>     parent house3_meter;
+>>     heating_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     implicit_enduses NONE;
+>>
+>>     object waterheater {
+>>         name house3_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_103.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 5. VERIFICATION RECORDERS -> Output Folder
+>> // -------------------------------------------------------------------------
+>> object recorder {
+>>     parent shared_xfmr;
+>>     property power_in,power_out;
+>>     interval 60;
+>>     file "Output/transformer_power.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house1_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12;
+>>     interval 60;
+>>     file "Output/house1_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house2_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12;
+>>     interval 60;
+>>     file "Output/house2_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house3_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12;
+>>     interval 60;
+>>     file "Output/house3_meter.csv";
+>> }
+>> '@
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> [System.IO.File]::WriteAllText("$PWD\task1_three_houses.glm", $glmCode)
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> gridlabd "task1_three_houses.glm"
+
+task1_three_houses.glm(89): property implicit_enduses is not defined in class house
+task1_three_houses.glm(83): load failed at or near 'object house...'
+FATAL    [INIT] : shutdown after command line rejected
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> echo "Exit code: $LASTEXITCODE"
+Exit code: 1
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> dir ".\Output"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> Get-Content ".\Output\house1_meter.csv" -TotalCount 12
+Get-Content : Cannot find path 'C:\Users\ewtra\Desktop\GridLab-D\Simulation
+Folder\Output\house1_meter.csv' because it does not exist.
+At line:1 char:1
++ Get-Content ".\Output\house1_meter.csv" -TotalCount 12
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\ewtra\...ouse1_meter.csv:Stri
+   ng) [Get-Content], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCo
+   mmand
+
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> cd "C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> (Get-Content ".\task1_three_houses.glm") | Where-Object { $_ -notmatch '^\s+implicit_enduses NONE;' } | Set-Content ".\task1_three_houses.glm" -Encoding ASCII
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> gridlabd "task1_three_houses.glm"
+
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : house_e heating strategies with auxiliary heat but without normal heating modes are convertedto resistively heated houses, see house house1_shell
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+WARNING  [2025-09-01 07:17:57 PDT] : transformer:shared_xfmr is at 107.20% of its rated power value
+WARNING  [2025-09-02 00:00:00 PDT] : last warning message was repeated 1 times
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> echo "Exit code: $LASTEXITCODE"
+Exit code: 0
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> dir ".\Output"
+
+
+    Directory: C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder\Output
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         12/8/2026   2:19 PM          87702 house1_meter.csv
+-a----         12/8/2026   2:19 PM          87758 house2_meter.csv
+-a----         12/8/2026   2:19 PM          87670 house3_meter.csv
+-a----         12/8/2026   2:19 PM          87233 transformer_power.csv
+
+
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> Get-Content ".\Output\house1_meter.csv" -TotalCount 12
+# file...... Output/house1_meter.csv
+# date...... Tue Dec 08 14:19:24 2026
+# user...... ewtra
+# host...... (null)
+# target.... triplex_meter 4
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,measured_real_power,measured_reactive_power,voltage_12
+2025-09-01 00:00:00 PDT,+2382.61,+442.207,+238.581-0.925881d
+2025-09-01 00:01:00 PDT,+2379.03,+441.033,+238.574-0.928834d
+2025-09-01 00:02:00 PDT,+2379.02,+441.029,+238.574-0.928909d
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> cd "C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder"
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> $glmCode = @'
+>> // =========================================================================
+>> // EE 5/430 Term Project - Task 1: Three-House Residential Model
+>> // Software: GridLAB-D 5.3.0-20095 (1b2e463:HEAD) 64-bit WINDOWS RELEASE
+>> // Simulation Window: 2025-09-01 00:00:00 to 2025-09-02 00:00:00 (24 hours)
+>> // =========================================================================
+>>
+>> clock {
+>>     timezone PST+8PDT;
+>>     starttime '2025-09-01 00:00:00';
+>>     stoptime '2025-09-02 00:00:00';
+>> }
+>>
+>> module powerflow {
+>>     solver_method NR;
+>> };
+>> module residential {
+>>     implicit_enduses NONE;
+>> };
+>> module tape;
+>>
+>> // -------------------------------------------------------------------------
+>> // 1. PRIMARY FEEDER SOURCE & SHARED CENTER-TAPPED TRANSFORMER
+>> // -------------------------------------------------------------------------
+>> object node {
+>>     name primary_source;
+>>     phases AN;
+>>     bustype SWING;
+>>     nominal_voltage 7200.0;
+>> }
+>>
+>> object transformer_configuration {
+>>     name shared_xfmr_config;
+>>     connect_type SINGLE_PHASE_CENTER_TAPPED;
+>>     install_type POLETOP;
+>>     power_rating 25.0 kVA;
+>>     powerA_rating 25.0 kVA;
+>>     primary_voltage 7200.0 V;
+>>     secondary_voltage 120.0 V;
+>>     impedance 0.01+0.06j;
+>> }
+>>
+>> object transformer {
+>>     name shared_xfmr;
+>>     phases AS;
+>>     from primary_source;
+>>     to xfmr_secondary;
+>>     configuration shared_xfmr_config;
+>> }
+>>
+>> object triplex_node {
+>>     name xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 2. HOUSE 1 SERVICE (Profiles #17)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house1_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house1_load;
+>>     parent house1_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 1.0;
+>>     current_fraction_12 0.0;
+>>     impedance_fraction_12 0.0;
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_17_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house1_shell;
+>>     parent house1_meter;
+>>     heating_system_type NONE;
+>>     auxiliary_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     system_mode OFF;
+>>     thermostat_control NONE;
+>>
+>>     object waterheater {
+>>         name house1_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_17.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 3. HOUSE 2 SERVICE (Profiles #64)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house2_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house2_load;
+>>     parent house2_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 1.0;
+>>     current_fraction_12 0.0;
+>>     impedance_fraction_12 0.0;
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_64_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house2_shell;
+>>     parent house2_meter;
+>>     heating_system_type NONE;
+>>     auxiliary_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     system_mode OFF;
+>>     thermostat_control NONE;
+>>
+>>     object waterheater {
+>>         name house2_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_64.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 4. HOUSE 3 SERVICE (Profiles #103)
+>> // -------------------------------------------------------------------------
+>> object triplex_meter {
+>>     name house3_meter;
+>>     parent xfmr_secondary;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>> }
+>>
+>> object triplex_load {
+>>     name house3_load;
+>>     parent house3_meter;
+>>     phases AS;
+>>     nominal_voltage 120.0;
+>>     power_fraction_12 1.0;
+>>     current_fraction_12 0.0;
+>>     impedance_fraction_12 0.0;
+>>     power_pf_12 0.95;
+>>     current_pf_12 0.95;
+>>     impedance_pf_12 0.95;
+>>     object player {
+>>         property base_power_12;
+>>         file "Input/house_103_va.player";
+>>     };
+>> }
+>>
+>> object house {
+>>     name house3_shell;
+>>     parent house3_meter;
+>>     heating_system_type NONE;
+>>     auxiliary_system_type NONE;
+>>     cooling_system_type NONE;
+>>     fan_type NONE;
+>>     system_mode OFF;
+>>     thermostat_control NONE;
+>>
+>>     object waterheater {
+>>         name house3_wh;
+>>         location INSIDE;
+>>         tank_volume 50.0;
+>>         tank_setpoint 120.0;
+>>         thermostat_deadband 2.0;
+>>         heating_element_capacity 4.5 kW;
+>>         inlet_water_temperature 60.0;
+>>         tank_UA 3.3;
+>>         temperature 120.0;
+>>         object player {
+>>             property water_demand;
+>>             file "Input/water_draw_103.csv";
+>>         };
+>>     };
+>> }
+>>
+>> // -------------------------------------------------------------------------
+>> // 5. VERIFICATION RECORDERS -> Output Folder
+>> // -------------------------------------------------------------------------
+>> object recorder {
+>>     parent shared_xfmr;
+>>     property power_in,power_out;
+>>     interval 60;
+>>     file "Output/transformer_power.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house1_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12;
+>>     interval 60;
+>>     file "Output/house1_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house2_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12;
+>>     interval 60;
+>>     file "Output/house2_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house3_meter;
+>>     property measured_real_power,measured_reactive_power,voltage_12;
+>>     interval 60;
+>>     file "Output/house3_meter.csv";
+>> }
+>>
+>> object recorder {
+>>     parent house1_shell;
+>>     property total_load,hvac_load;
+>>     interval 60;
+>>     file "Output/house1_shell_check.csv";
+>> }
+>> '@
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> [System.IO.File]::WriteAllText("$PWD\task1_three_houses.glm", $glmCode)
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> gridlabd "task1_three_houses.glm"
+
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> echo "Exit code: $LASTEXITCODE"
+Exit code: 0
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> Get-Content ".\Output\house1_meter.csv" -TotalCount 12
+# file...... Output/house1_meter.csv
+# date...... Tue Dec 08 14:20:38 2026
+# user...... ewtra
+# host...... (null)
+# target.... triplex_meter 4
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,measured_real_power,measured_reactive_power,voltage_12
+2025-09-01 00:00:00 PDT,+455.595,+149.747,+239.679-0.145715d
+2025-09-01 00:01:00 PDT,+452.036,+148.577,+239.673-0.14864d
+2025-09-01 00:02:00 PDT,+452.023,+148.573,+239.673-0.148714d
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder> Get-Content ".\Output\house1_shell_check.csv" -TotalCount 12
+# file...... Output/house1_shell_check.csv
+# date...... Tue Dec 08 14:20:38 2026
+# user...... ewtra
+# host...... (null)
+# target.... house 7
+# trigger... (none)
+# interval.. 60
+# limit..... 0
+# timestamp,total_load,hvac_load
+2025-09-01 00:00:00 PDT,+0,+0
+2025-09-01 00:01:00 PDT,+0,+0
+2025-09-01 00:02:00 PDT,+0,+0
+PS C:\Users\ewtra\Desktop\GridLab-D\Simulation Folder>

@@ -1,0 +1,2303 @@
+sed -n '85,115p' /c/Users/ewtra/gridlab-d/gldcore/property.h
+
+    operator char() { return *buffer; };
+
+    inline bool operator==(const char *s) { return strcmp(buffer, s) == 0; };
+
+    //inline bool operator <(const char *s) { return strcmp(buffer,s)==-1; };
+    inline bool operator<(const char *s) { return strcmp(buffer, s) < 0; };
+
+    //inline bool operator >(const char *s) { return strcmp(buffer,s)==1; };
+    inline bool operator>(const char *s) { return strcmp(buffer, s) > 1; };
+
+    inline bool operator<=(const char *s) { return strcmp(buffer, s) <= 0; };
+
+    inline bool operator>=(const char *s) { return strcmp(buffer, s) >= 0; };
+
+    inline char *find(const char c) { return strchr(buffer, c); };
+
+    inline char *find(const char *s) { return strstr(buffer, s); };
+
+    inline char *findrev(const char c) { return strrchr(buffer, c); };
+
+    #pragma push_macro("strtok_s")
+#undef strtok_s
+    inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+#pragma pop_macro("strtok_s")
+
+    inline size_t format(char *fmt, ...) {
+        va_list ptr;
+        va_start(ptr, fmt);
+        size_t len = vsnprintf(buffer, size, fmt, ptr);
+        va_end(ptr);
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ echo "---"
+---
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ sed -n '35,55p' /c/Users/ewtra/gridlab-d/gldcore/platform.h
+                #define X64
+                #define int64 long long /**< standard 64-bit integers on 64-bit machines */
+    #else
+        #undef int64
+                #define int64 long long /**< standard 64-bit integers on 32-bit machines */
+        #endif
+        #define FMT_INT64 "ll" /**< standard version of 64-bit integer printf format string */
+        #define atoi64 atoll    /**< standard version of 64-bit atoi */
+        #define stricmp strcasecmp      /**< deprecated stricmp */
+        #define strnicmp strncasecmp /**< deprecated strnicmp */
+        #define strtok_s strtok_r
+        #ifdef X64
+                #define NATIVE int64    /**< native integer size */
+        #else
+                #define NATIVE int32    /**< native integer size */
+        #endif
+        static int64 _qnan = 0xffffffffffffffffLL;
+        #define QNAN (*(double*)&_qnan)
+#endif
+/**@}**/
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ sed -n '85,115p' /c/Users/ewtra/gridlab-d/gldcore/property.h
+echo "---"
+sed -n '35,55p' /c/Users/ewtra/gridlab-d/gldcore/platform.h
+
+    operator char() { return *buffer; };
+
+    inline bool operator==(const char *s) { return strcmp(buffer, s) == 0; };
+
+    //inline bool operator <(const char *s) { return strcmp(buffer,s)==-1; };
+    inline bool operator<(const char *s) { return strcmp(buffer, s) < 0; };
+
+    //inline bool operator >(const char *s) { return strcmp(buffer,s)==1; };
+    inline bool operator>(const char *s) { return strcmp(buffer, s) > 1; };
+
+    inline bool operator<=(const char *s) { return strcmp(buffer, s) <= 0; };
+
+    inline bool operator>=(const char *s) { return strcmp(buffer, s) >= 0; };
+
+    inline char *find(const char c) { return strchr(buffer, c); };
+
+    inline char *find(const char *s) { return strstr(buffer, s); };
+
+    inline char *findrev(const char c) { return strrchr(buffer, c); };
+
+    #pragma push_macro("strtok_s")
+#undef strtok_s
+    inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+#pragma pop_macro("strtok_s")
+
+    inline size_t format(char *fmt, ...) {
+        va_list ptr;
+        va_start(ptr, fmt);
+        size_t len = vsnprintf(buffer, size, fmt, ptr);
+        va_end(ptr);
+---
+                #define X64
+                #define int64 long long /**< standard 64-bit integers on 64-bit machines */
+    #else
+        #undef int64
+                #define int64 long long /**< standard 64-bit integers on 32-bit machines */
+        #endif
+        #define FMT_INT64 "ll" /**< standard version of 64-bit integer printf format string */
+        #define atoi64 atoll    /**< standard version of 64-bit atoi */
+        #define stricmp strcasecmp      /**< deprecated stricmp */
+        #define strnicmp strncasecmp /**< deprecated strnicmp */
+        #define strtok_s strtok_r
+        #ifdef X64
+                #define NATIVE int64    /**< native integer size */
+        #else
+                #define NATIVE int32    /**< native integer size */
+        #endif
+        static int64 _qnan = 0xffffffffffffffffLL;
+        #define QNAN (*(double*)&_qnan)
+#endif
+/**@}**/
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ git -C /c/Users/ewtra/gridlab-d checkout gldcore/property.h
+sed -i 's/this->strtok_s/strtok_r/' /c/Users/ewtra/gridlab-d/gldcore/property.h
+-bash: git: command not found
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ sed -n '105,108p' /c/Users/ewtra/gridlab-d/gldcore/property.h
+
+    #pragma push_macro("strtok_s")
+#undef strtok_s
+    inline char *token(char *from, const char *delim, char **context) { return strtok_r(from, delim, context); };
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$ cd /c/Users/ewtra/gridlab-d/cmake-build
+cmake --build . -j8
+cmake --install .
+/c/gridlab-d/bin/gridlabd.exe --version
+[  1%] Built target dl
+[ 12%] Built target blas
+[ 13%] Built target jsoncpp_static
+[ 13%] Built target jsoncpp_object
+[ 13%] Building CXX object assert/CMakeFiles/assert.dir/gld_assert.cpp.obj
+[ 15%] Building CXX object commercial/CMakeFiles/commercial.dir/hvac.cpp.obj
+[ 15%] Building CXX object climate/CMakeFiles/climate.dir/climate.cpp.obj
+[ 15%] Building CXX object market/CMakeFiles/market.dir/auction.cpp.obj
+[ 15%] Building CXX object mysql/CMakeFiles/mysql.dir/init.cpp.obj
+[ 16%] Building CXX object optimize/CMakeFiles/optimize.dir/init.cpp.obj
+[ 16%] Building CXX object connection/CMakeFiles/connection.dir/connection.cpp.obj
+[ 17%] Building CXX object reliability/CMakeFiles/reliability.dir/eventgen.cpp.obj
+[ 17%] Building CXX object assert/CMakeFiles/assert.dir/complex_assert.cpp.obj
+[ 17%] Building CXX object mysql/CMakeFiles/mysql.dir/main.cpp.obj
+[ 17%] Building CXX object commercial/CMakeFiles/commercial.dir/init.cpp.obj
+[ 17%] Building CXX object optimize/CMakeFiles/optimize.dir/main.cpp.obj
+[ 18%] Building CXX object market/CMakeFiles/market.dir/bid.cpp.obj
+[ 18%] Building CXX object climate/CMakeFiles/climate.dir/csv_reader.cpp.obj
+[ 18%] Building CXX object reliability/CMakeFiles/reliability.dir/init.cpp.obj
+[ 18%] Building CXX object commercial/CMakeFiles/commercial.dir/main.cpp.obj
+[ 18%] Building CXX object assert/CMakeFiles/assert.dir/double_assert.cpp.obj
+[ 18%] Building CXX object market/CMakeFiles/market.dir/collect.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\mysql\main.cpp:30:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\optimize\main.cpp:20:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 18%] Building CXX object connection/CMakeFiles/connection.dir/socket.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 18%] Building CXX object climate/CMakeFiles/climate.dir/init.cpp.obj
+[ 18%] Building CXX object reliability/CMakeFiles/reliability.dir/main.cpp.obj
+[ 18%] Building CXX object mysql/CMakeFiles/mysql.dir/table_manager.cpp.obj
+[ 18%] Building CXX object optimize/CMakeFiles/optimize.dir/simple.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\commercial\main.cpp:17:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 18%] Building CXX object assert/CMakeFiles/assert.dir/enum_assert.cpp.obj
+[ 18%] Building CXX object mysql/CMakeFiles/mysql.dir/query_engine.cpp.obj
+[ 18%] Building CXX object market/CMakeFiles/market.dir/controller.cpp.obj
+[ 18%] Building CXX object mysql/CMakeFiles/mysql.dir/group_recorder.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 19%] Building CXX object climate/CMakeFiles/climate.dir/main.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\reliability\main.cpp:21:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 19%] Building CXX object commercial/CMakeFiles/commercial.dir/multizone.cpp.obj
+[ 19%] Linking CXX shared library ..\bin\mysql.dll
+[ 19%] Linking CXX shared library ..\bin\optimize.dll
+[ 19%] Building CXX object assert/CMakeFiles/assert.dir/int_assert.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 20%] Built target mysql
+[ 20%] Building CXX object connection/CMakeFiles/connection.dir/server.cpp.obj
+[ 20%] Building CXX object reliability/CMakeFiles/reliability.dir/metrics.cpp.obj
+[ 20%] Building CXX object climate/CMakeFiles/climate.dir/solar_angles.cpp.obj
+[ 20%] Building CXX object market/CMakeFiles/market.dir/curve.cpp.obj
+[ 20%] Built target optimize
+[ 20%] Building CXX object commercial/CMakeFiles/commercial.dir/office.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\climate\main.cpp:8:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 22%] Building CXX object assert/CMakeFiles/assert.dir/init.cpp.obj
+[ 22%] Building CXX object connection/CMakeFiles/connection.dir/cache.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 22%] Building CXX object residential/CMakeFiles/residential.dir/appliance.cpp.obj
+[ 22%] Linking CXX shared library ..\bin\reliability.dll
+[ 22%] Building CXX object market/CMakeFiles/market.dir/double_controller.cpp.obj
+[ 22%] Building CXX object climate/CMakeFiles/climate.dir/test.cpp.obj
+[ 23%] Building CXX object commercial/CMakeFiles/commercial.dir/solvers.cpp.obj
+[ 23%] Building CXX object assert/CMakeFiles/assert.dir/main.cpp.obj
+[ 23%] Built target reliability
+[ 24%] Building CXX object connection/CMakeFiles/connection.dir/client.cpp.obj
+[ 25%] Building CXX object residential/CMakeFiles/residential.dir/clotheswasher.cpp.obj
+[ 25%] Building CXX object climate/CMakeFiles/climate.dir/weather.cpp.obj
+[ 25%] Building CXX object market/CMakeFiles/market.dir/generator_controller.cpp.obj
+[ 25%] Linking CXX shared library ..\bin\commercial.dll
+In file included from C:\Users\ewtra\gridlab-d\assert\main.cpp:6:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 25%] Building CXX object tape_file/CMakeFiles/tape_file.dir/tape_file.cpp.obj
+[ 25%] Building CXX object residential/CMakeFiles/residential.dir/dishwasher.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 25%] Built target commercial
+[ 25%] Building CXX object climate/CMakeFiles/climate.dir/weather_reader.cpp.obj
+[ 26%] Building CXX object market/CMakeFiles/market.dir/init.cpp.obj
+[ 26%] Building CXX object connection/CMakeFiles/connection.dir/native.cpp.obj
+[ 26%] Linking CXX shared library ..\bin\assert.dll
+[ 26%] Building CXX object tape_plot/CMakeFiles/tape_plot.dir/tape_plot.cpp.obj
+[ 26%] Built target assert
+[ 26%] Linking CXX shared library ..\bin\tape_file.dll
+[ 26%] Building CXX object residential/CMakeFiles/residential.dir/dryer.cpp.obj
+[ 26%] Building CXX object market/CMakeFiles/market.dir/main.cpp.obj
+[ 26%] Linking CXX shared library ..\bin\climate.dll
+[ 26%] Building CXX object residential/CMakeFiles/residential.dir/evcharger.cpp.obj
+[ 26%] Built target tape_file
+[ 27%] Building CXX object gldcore/solvers/CMakeFiles/glsolvers.dir/etp.cpp.obj
+[ 27%] Building CXX object connection/CMakeFiles/connection.dir/tcp.cpp.obj
+[ 27%] Linking CXX shared library ..\bin\tape_plot.dll
+[ 27%] Built target climate
+[ 27%] Building CXX object market/CMakeFiles/market.dir/passive_controller.cpp.obj
+[ 27%] Building CXX object connection/CMakeFiles/connection.dir/udp.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\market\main.cpp:20:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 27%] Built target tape_plot
+[ 27%] Building CXX object gldcore/solvers/CMakeFiles/glsolvers.dir/main.cpp.obj
+[ 27%] Building CXX object residential/CMakeFiles/residential.dir/evcharger_det.cpp.obj
+[ 27%] Building CXX object market/CMakeFiles/market.dir/stub_bidder.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 27%] Building CXX object gldcore/link/engine/CMakeFiles/glxengine.dir/engine.cpp.obj
+[ 27%] Building CXX object connection/CMakeFiles/connection.dir/xml.cpp.obj
+[ 27%] Building CXX object gldcore/solvers/CMakeFiles/glsolvers.dir/modified_euler.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\gldcore\solvers\main.cpp:6:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 29%] Building CXX object residential/CMakeFiles/residential.dir/freezer.cpp.obj
+[ 29%] Building CXX object market/CMakeFiles/market.dir/stubauction.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 29%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/globals.cpp.obj
+[ 29%] Building CXX object gldcore/link/engine/CMakeFiles/glxengine.dir/udpconnection.cpp.obj
+[ 29%] Linking CXX shared library ..\..\bin\glsolvers.dll
+[ 29%] Building CXX object residential/CMakeFiles/residential.dir/house_e.cpp.obj
+[ 29%] Building CXX object market/CMakeFiles/market.dir/supervisory_control.cpp.obj
+[ 29%] Built target glsolvers
+[ 29%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/object.cpp.obj
+[ 29%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/superlu_timer.c.obj
+[ 29%] Building CXX object connection/CMakeFiles/connection.dir/json.cpp.obj
+[ 29%] Building CXX object residential/CMakeFiles/residential.dir/init.cpp.obj
+[ 30%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/util.c.obj
+[ 30%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/schedule.cpp.obj
+[ 30%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/memory.c.obj
+[ 31%] Linking CXX shared library ..\bin\market.dll
+[ 31%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/get_perm_c.c.obj
+[ 32%] Building CXX object connection/CMakeFiles/connection.dir/transport.cpp.obj
+[ 33%] Linking CXX shared library ..\..\..\bin\glxengine.dll
+[ 33%] Built target market
+[ 33%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/aggregate.cpp.obj
+[ 33%] Building CXX object residential/CMakeFiles/residential.dir/lights.cpp.obj
+[ 33%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/mmd.c.obj
+[ 33%] Building CXX object connection/CMakeFiles/connection.dir/varmap.cpp.obj
+[ 33%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sp_coletree.c.obj
+[ 33%] Building CXX object residential/CMakeFiles/residential.dir/main.cpp.obj
+[ 33%] Built target glxengine
+[ 33%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/class.cpp.obj
+[ 34%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sp_preorder.c.obj
+[ 34%] Building CXX object residential/CMakeFiles/residential.dir/microwave.cpp.obj
+[ 34%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sp_ienv.c.obj
+[ 34%] Building CXX object connection/CMakeFiles/connection.dir/init.cpp.obj
+[ 36%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/cmdarg.cpp.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sp_ienv.c: In function 'sp_ienv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sp_ienv.c:86:17: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   86 |     input_error("sp_ienv", &i);
+      |                 ^~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sp_ienv.c:72:28: note: expected 'char *' but argument is of type 'const char *'
+   72 |     extern int input_error(char *, int *);
+      |                            ^~~~~~
+[ 36%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/relax_snode.c.obj
+In file included from C:\Users\ewtra\gridlab-d\residential\main.cpp:11:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 36%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/heap_relax_snode.c.obj
+[ 37%] Building CXX object residential/CMakeFiles/residential.dir/occupantload.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 37%] Building CXX object connection/CMakeFiles/connection.dir/main.cpp.obj
+[ 37%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/colamd.c.obj
+[ 37%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/compare.cpp.obj
+[ 37%] Building CXX object residential/CMakeFiles/residential.dir/plugload.cpp.obj
+[ 37%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_relax_snode.c.obj
+[ 37%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/convert.cpp.obj
+[ 37%] Building CXX object residential/CMakeFiles/residential.dir/range.cpp.obj
+[ 38%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_heap_relax_snode.c.obj
+[ 38%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/cpp_threadpool.cpp.obj
+[ 38%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/mark_relax.c.obj
+In file included from C:\Users\ewtra\gridlab-d\connection\main.cpp:6:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 38%] Building CXX object residential/CMakeFiles/residential.dir/refrigerator.cpp.obj
+[ 38%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/debug.cpp.obj
+[ 38%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/mc64ad.c.obj
+[ 38%] Building CXX object residential/CMakeFiles/residential.dir/residential_enduse.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 38%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/qselect.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c: In function 'mc64ad_':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c:338:18: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  338 |     rinf = dmach("Overflow");
+      |                  ^~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c:13:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c: In function 'mc64bd_':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c:729:18: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  729 |     rinf = dmach("Overflow");
+      |                  ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c: In function 'mc64sd_':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c:1624:18: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1624 |     rinf = dmach("Overflow");
+      |                  ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c: In function 'mc64wd_':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\mc64ad.c:2238:18: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 2238 |     rinf = dmach("Overflow");
+      |                  ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 38%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/deltamode.cpp.obj
+[ 38%] Linking CXX shared library ..\bin\connection.dll
+[ 38%] Building CXX object residential/CMakeFiles/residential.dir/solvers.cpp.obj
+[ 38%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/input_error.c.obj
+[ 39%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/enduse.cpp.obj
+[ 39%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/environment.cpp.obj
+[ 39%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dmach.c.obj
+[ 39%] Built target connection
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dmach.c: In function 'dmach':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dmach.c:94:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   94 |         input_error("dmach", &argument);
+      |                     ^~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dmach.c:11:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+[ 40%] Building CXX object residential/CMakeFiles/residential.dir/thermal_storage.cpp.obj
+[ 41%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/smach.c.obj
+[ 41%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/exception.cpp.obj
+[ 41%] Building CXX object residential/CMakeFiles/residential.dir/waterheater.cpp.obj
+[ 41%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/slacon2.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\smach.c: In function 'smach':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\smach.c:94:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   94 |         input_error("smach", &argument);
+      |                     ^~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\smach.c:11:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+[ 41%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/exec.cpp.obj
+[ 41%] Building CXX object residential/CMakeFiles/residential.dir/zipload.cpp.obj
+[ 41%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgssv.c.obj
+[ 41%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgssvx.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssv.c: In function 'sgssv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssv.c:175:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  175 |         input_error("sgssv", &i);
+      |                     ^~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssv.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssv.c:196:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  196 |         input_error("sgssv", &i);
+      |                     ^~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssvx.c: In function 'sgssvx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssvx.c:402:24: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  402 |         smlnum = smach("Safe minimum");   /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssvx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssvx.c:472:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  472 |         input_error("sgssvx", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgssvx.c:632:29: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  632 |         if ( *rcond < smach("E") ) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 41%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ssp_blas2.c.obj
+[ 41%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/find.cpp.obj
+[ 43%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/gui.cpp.obj
+[ 44%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ssp_blas3.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c: In function 'sp_strsv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:116:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  116 |         input_error("sp_strsv", &ii);
+      |                     ^~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:262:28: warning: passing argument 1 of 'strsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  262 |                     strsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:265:19: note: expected 'char *' but argument is of type 'const char *'
+  265 | extern int strsv_(char*, char*, char*, int*, float*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:262:33: warning: passing argument 2 of 'strsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  262 |                     strsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:265:26: note: expected 'char *' but argument is of type 'const char *'
+  265 | extern int strsv_(char*, char*, char*, int*, float*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:262:38: warning: passing argument 3 of 'strsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  262 |                     strsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:265:33: note: expected 'char *' but argument is of type 'const char *'
+  265 | extern int strsv_(char*, char*, char*, int*, float*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:297:28: warning: passing argument 1 of 'strsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  297 |                     strsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:265:19: note: expected 'char *' but argument is of type 'const char *'
+  265 | extern int strsv_(char*, char*, char*, int*, float*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:297:33: warning: passing argument 2 of 'strsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  297 |                     strsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:265:26: note: expected 'char *' but argument is of type 'const char *'
+  265 | extern int strsv_(char*, char*, char*, int*, float*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:297:38: warning: passing argument 3 of 'strsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  297 |                     strsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:265:33: note: expected 'char *' but argument is of type 'const char *'
+  265 | extern int strsv_(char*, char*, char*, int*, float*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c: In function 'sp_sgemv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ssp_blas2.c:399:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  399 |         input_error("sp_sgemv ", &info);
+      |                     ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+[ 44%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/http_client.cpp.obj
+[ 44%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgscon.c.obj
+[ 44%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/index.cpp.obj
+[ 44%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/slangs.c.obj
+[ 44%] Linking CXX shared library ..\bin\residential.dll
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c: In function 'sgscon':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:112:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  112 |         input_error("sgscon", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:145:22: warning: passing argument 1 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  145 |             sp_strsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:145:27: warning: passing argument 2 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  145 |             sp_strsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:145:39: warning: passing argument 3 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  145 |             sp_strsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:148:22: warning: passing argument 1 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  148 |             sp_strsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:148:27: warning: passing argument 2 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  148 |             sp_strsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:148:39: warning: passing argument 3 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  148 |             sp_strsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:153:22: warning: passing argument 1 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  153 |             sp_strsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:153:27: warning: passing argument 2 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  153 |             sp_strsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:153:40: warning: passing argument 3 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  153 |             sp_strsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:156:22: warning: passing argument 1 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  156 |             sp_strsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:156:27: warning: passing argument 2 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  156 |             sp_strsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgscon.c:156:40: warning: passing argument 3 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  156 |             sp_strsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+[ 44%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/instance.cpp.obj
+[ 44%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgsequ.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsequ.c: In function 'sgsequ':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsequ.c:115:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  115 |         input_error("sgsequ", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsequ.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsequ.c:131:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  131 |     smlnum = smach("S");  /* slamch_("S"); */
+      |                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 44%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/slaqgs.c.obj
+[ 44%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/instance_cnx.cpp.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slaqgs.c: In function 'slaqgs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slaqgs.c:117:19: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  117 |     small = smach("Safe minimum") / smach("Precision");
+      |                   ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slaqgs.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slaqgs.c:117:43: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  117 |     small = smach("Safe minimum") / smach("Precision");
+      |                                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\gldcore\exec.cpp:258:19: warning: 'passtype' initialized and declared 'extern'
+  258 | extern PASSCONFIG passtype[] = {PC_PRETOPDOWN, PC_BOTTOMUP, PC_POSTTOPDOWN};
+      |                   ^~~~~~~~
+[ 44%] Built target residential
+[ 44%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/spivotgrowth.c.obj
+[ 45%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgsrfs.c.obj
+[ 45%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/instance_slave.cpp.obj
+[ 46%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/interpolate.cpp.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\spivotgrowth.c: In function 'sPivotGrowth':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\spivotgrowth.c:76:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     smlnum = smach("S");
+      |                    ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\spivotgrowth.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsrfs.c: In function 'sgsrfs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsrfs.c:213:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  213 |         input_error("sgsrfs", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsrfs.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsrfs.c:249:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  249 |     eps    = smach("Epsilon");
+      |                    ^~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsrfs.c:250:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  250 |     safmin = smach("Safe minimum");
+      |                    ^~~~~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 46%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/job.cpp.obj
+[ 46%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgstrf.c.obj
+[ 46%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/kill.cpp.obj
+[ 46%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgstrs.c.obj
+[ 46%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/kml.cpp.obj
+[ 46%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/scopy_to_ucol.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c: In function 'sgstrs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:134:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  134 |         input_error("sgstrs", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:34:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:311:22: warning: passing argument 1 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  311 |             sp_strsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:311:27: warning: passing argument 2 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  311 |             sp_strsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                           ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:311:32: warning: passing argument 3 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  311 |             sp_strsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:314:22: warning: passing argument 1 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  314 |             sp_strsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:314:27: warning: passing argument 2 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  314 |             sp_strsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                           ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgstrs.c:314:32: warning: passing argument 3 of 'sp_strsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  314 |             sp_strsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_strsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+[ 46%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/legal.cpp.obj
+[ 46%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ssnode_dfs.c.obj
+[ 46%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ssnode_bmod.c.obj
+[ 46%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/link.cpp.obj
+[ 47%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/spanel_dfs.c.obj
+[ 48%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/linkage.cpp.obj
+[ 48%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/spanel_bmod.c.obj
+[ 48%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/list.cpp.obj
+[ 48%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sreadhb.c.obj
+[ 48%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/load.cpp.obj
+[ 48%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/load_xml.cpp.obj
+[ 48%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sreadrb.c.obj
+[ 48%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sreadtriple.c.obj
+[ 48%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/load_xml_handle.cpp.obj
+[ 50%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/loadshape.cpp.obj
+[ 51%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sreadMM.c.obj
+[ 51%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/local.cpp.obj
+[ 51%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/scolumn_dfs.c.obj
+[ 51%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/lock.cpp.obj
+[ 51%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/scolumn_bmod.c.obj
+[ 51%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/main.cpp.obj
+[ 51%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/match.cpp.obj
+[ 51%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/spivotL.c.obj
+[ 51%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/matlab.cpp.obj
+[ 51%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/spruneL.c.obj
+[ 52%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/module.cpp.obj
+[ 52%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/smemory.c.obj
+[ 52%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/output.cpp.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\smemory.c: In function 'sStackCompress':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\smemory.c:654:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  654 |     Glu->stack.used -= (long int) fragment;
+      |                        ^
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\smemory.c:655:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  655 |     Glu->stack.top1 -= (long int) fragment;
+      |                        ^
+[ 53%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sutil.c.obj
+[ 53%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/property.cpp.obj
+[ 53%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/random.cpp.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sutil.c: In function 'sFillRHS':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sutil.c:385:22: warning: passing argument 2 of 'sp_sgemm' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  385 |     sp_sgemm(transc, "N", A->nrow, nrhs, A->ncol, one, A,
+      |                      ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sutil.c:36:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:223:34: note: expected 'char *' but argument is of type 'const char *'
+  223 | extern int     sp_sgemm (char *, char *, int, int, int, float,
+      |                                  ^~~~~~
+[ 53%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/smyblas2.c.obj
+[ 53%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/realtime.cpp.obj
+[ 53%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgsisx.c.obj
+[ 53%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/sanitize.cpp.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsisx.c: In function 'sgsisx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsisx.c:452:24: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  452 |         smlnum = smach("Safe minimum");  /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsisx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsisx.c:511:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  511 |         input_error("sgsisx", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sgsisx.c:723:29: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  723 |         if ( *rcond < smach("E") && *info == 0) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 53%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sgsitrf.c.obj
+[ 54%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/save.cpp.obj
+[ 54%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sldperm.c.obj
+[ 54%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_sdrop_row.c.obj
+[ 54%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/server.cpp.obj
+[ 55%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_ssnode_dfs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sldperm.c: In function 'sldperm':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sldperm.c:159:24: warning: passing argument 1 of 'slu_PrintInt1' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  159 |         slu_PrintInt10("perm", n-num, &perm[num]);
+      |                        ^~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\sldperm.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:416:31: note: expected 'char *' but argument is of type 'const char *'
+  416 | extern int     slu_PrintInt10(char *, int, int *);
+      |                               ^~~~~~
+[ 55%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/setup.cpp.obj
+[ 55%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_scolumn_dfs.c.obj
+C:\Users\ewtra\gridlab-d\gldcore\module.cpp:353:19: warning: 'callbacks' initialized and declared 'extern'
+  353 | extern CALLBACKS* callbacks = new s_callbacks;
+      |                   ^~~~~~~~~
+[ 55%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/stream.cpp.obj
+[ 55%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_spanel_dfs.c.obj
+[ 55%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/test.cpp.obj
+[ 56%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/test_framework.cpp.obj
+[ 56%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_scopy_to_ucol.c.obj
+[ 56%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/threadpool.cpp.obj
+[ 56%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_spivotL.c.obj
+[ 56%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/timestamp.cpp.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_scopy_to_ucol.c: In function 'ilu_scopy_to_ucol':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_scopy_to_ucol.c:76:53: warning: passing argument 1 of 'smac' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     register float d_max = 0.0, d_min = 1.0 / smach("Safe minimum");
+      |                                                     ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_scopy_to_ucol.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_sdefs.h:226:28: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 56%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/transform.cpp.obj
+[ 58%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/sdiagonal.c.obj
+[ 58%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/ufile.cpp.obj
+[ 58%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dlacon2.c.obj
+[ 58%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/unit.cpp.obj
+[ 58%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgssv.c.obj
+[ 59%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/validate.cpp.obj
+[ 59%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgssvx.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssv.c: In function 'dgssv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssv.c:175:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  175 |         input_error("dgssv", &i);
+      |                     ^~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssv.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssv.c:196:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  196 |         input_error("dgssv", &i);
+      |                     ^~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+[ 59%] Building CXX object gldcore/CMakeFiles/gridlabd.dir/version.cpp.obj
+[ 59%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dsp_blas2.c.obj
+[ 59%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dsp_blas3.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssvx.c: In function 'dgssvx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssvx.c:402:24: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  402 |         smlnum = dmach("Safe minimum");   /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssvx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssvx.c:472:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  472 |         input_error("dgssvx", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgssvx.c:632:29: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  632 |         if ( *rcond < dmach("E") ) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c: In function 'sp_dtrsv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:116:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  116 |         input_error("sp_dtrsv", &ii);
+      |                     ^~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:262:28: warning: passing argument 1 of 'dtrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  262 |                     dtrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:266:19: note: expected 'char *' but argument is of type 'const char *'
+  266 | extern int dtrsv_(char*, char*, char*, int*, double*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:262:33: warning: passing argument 2 of 'dtrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  262 |                     dtrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:266:26: note: expected 'char *' but argument is of type 'const char *'
+  266 | extern int dtrsv_(char*, char*, char*, int*, double*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:262:38: warning: passing argument 3 of 'dtrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  262 |                     dtrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+[ 60%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgscon.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:266:33: note: expected 'char *' but argument is of type 'const char *'
+  266 | extern int dtrsv_(char*, char*, char*, int*, double*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:297:28: warning: passing argument 1 of 'dtrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  297 |                     dtrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:266:19: note: expected 'char *' but argument is of type 'const char *'
+  266 | extern int dtrsv_(char*, char*, char*, int*, double*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:297:33: warning: passing argument 2 of 'dtrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  297 |                     dtrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:266:26: note: expected 'char *' but argument is of type 'const char *'
+  266 | extern int dtrsv_(char*, char*, char*, int*, double*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:297:38: warning: passing argument 3 of 'dtrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  297 |                     dtrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:266:33: note: expected 'char *' but argument is of type 'const char *'
+  266 | extern int dtrsv_(char*, char*, char*, int*, double*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c: In function 'sp_dgemv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dsp_blas2.c:399:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  399 |         input_error("sp_dgemv ", &info);
+      |                     ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+[ 60%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dlangs.c.obj
+[ 60%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgsequ.c.obj
+[ 60%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dlaqgs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c: In function 'dgscon':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:112:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  112 |         input_error("dgscon", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:145:22: warning: passing argument 1 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  145 |             sp_dtrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:145:27: warning: passing argument 2 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  145 |             sp_dtrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:145:39: warning: passing argument 3 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  145 |             sp_dtrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:148:22: warning: passing argument 1 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  148 |             sp_dtrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:148:27: warning: passing argument 2 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  148 |             sp_dtrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:148:39: warning: passing argument 3 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  148 |             sp_dtrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:153:22: warning: passing argument 1 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  153 |             sp_dtrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:153:27: warning: passing argument 2 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  153 |             sp_dtrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:153:40: warning: passing argument 3 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  153 |             sp_dtrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:156:22: warning: passing argument 1 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  156 |             sp_dtrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:156:27: warning: passing argument 2 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  156 |             sp_dtrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgscon.c:156:40: warning: passing argument 3 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  156 |             sp_dtrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsequ.c: In function 'dgsequ':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsequ.c:115:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  115 |         input_error("dgsequ", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsequ.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsequ.c:131:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  131 |     smlnum = dmach("S");  /* slamch_("S"); */
+      |                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 60%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dpivotgrowth.c.obj
+[ 60%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgsrfs.c.obj
+[ 61%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgstrf.c.obj
+[ 61%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgstrs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dlaqgs.c: In function 'dlaqgs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dlaqgs.c:117:19: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  117 |     small = dmach("Safe minimum") / dmach("Precision");
+      |                   ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dlaqgs.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dlaqgs.c:117:43: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  117 |     small = dmach("Safe minimum") / dmach("Precision");
+      |                                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dpivotgrowth.c: In function 'dPivotGrowth':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dpivotgrowth.c:76:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     smlnum = dmach("S");
+      |                    ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dpivotgrowth.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsrfs.c: In function 'dgsrfs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsrfs.c:213:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  213 |         input_error("dgsrfs", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsrfs.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsrfs.c:249:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  249 |     eps    = dmach("Epsilon");
+      |                    ^~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsrfs.c:250:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  250 |     safmin = dmach("Safe minimum");
+      |                    ^~~~~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 61%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dcopy_to_ucol.c.obj
+[ 61%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dsnode_dfs.c.obj
+[ 61%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dsnode_bmod.c.obj
+[ 61%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dpanel_dfs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c: In function 'dgstrs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:134:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  134 |         input_error("dgstrs", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:34:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:311:22: warning: passing argument 1 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  311 |             sp_dtrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:311:27: warning: passing argument 2 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  311 |             sp_dtrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                           ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:311:32: warning: passing argument 3 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  311 |             sp_dtrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:314:22: warning: passing argument 1 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  314 |             sp_dtrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:26: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:314:27: warning: passing argument 2 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  314 |             sp_dtrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                           ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:34: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgstrs.c:314:32: warning: passing argument 3 of 'sp_dtrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  314 |             sp_dtrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:218:42: note: expected 'char *' but argument is of type 'const char *'
+  218 | extern int     sp_dtrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+[ 62%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dpanel_bmod.c.obj
+[ 62%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dreadhb.c.obj
+[ 62%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dreadrb.c.obj
+[ 62%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dreadtriple.c.obj
+[ 62%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dreadMM.c.obj
+[ 62%] Linking CXX executable ..\bin\gridlabd.exe
+[ 63%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dcolumn_dfs.c.obj
+[ 63%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dcolumn_bmod.c.obj
+[ 63%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dpivotL.c.obj
+[ 63%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dpruneL.c.obj
+[ 63%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dmemory.c.obj
+[ 63%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dutil.c.obj
+[ 65%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dmyblas2.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dmemory.c: In function 'dStackCompress':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dmemory.c:653:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  653 |     Glu->stack.used -= (long int) fragment;
+      |                        ^
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dmemory.c:654:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  654 |     Glu->stack.top1 -= (long int) fragment;
+      |                        ^
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dutil.c: In function 'dFillRHS':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dutil.c:385:22: warning: passing argument 2 of 'sp_dgemm' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  385 |     sp_dgemm(transc, "N", A->nrow, nrhs, A->ncol, one, A,
+      |                      ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dutil.c:36:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:223:34: note: expected 'char *' but argument is of type 'const char *'
+  223 | extern int     sp_dgemm (char *, char *, int, int, int, double,
+      |                                  ^~~~~~
+[ 65%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgsisx.c.obj
+[ 65%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dgsitrf.c.obj
+[ 65%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dldperm.c.obj
+[ 65%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_ddrop_row.c.obj
+[ 65%] Built target gridlabd
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsisx.c: In function 'dgsisx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsisx.c:452:24: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  452 |         smlnum = dmach("Safe minimum");  /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsisx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsisx.c:511:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  511 |         input_error("dgsisx", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dgsisx.c:723:29: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  723 |         if ( *rcond < dmach("E") && *info == 0) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dldperm.c: In function 'dldperm':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dldperm.c:157:24: warning: passing argument 1 of 'slu_PrintInt1' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  157 |         slu_PrintInt10("perm", n-num, &perm[num]);
+      |                        ^~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\dldperm.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:416:31: note: expected 'char *' but argument is of type 'const char *'
+  416 | extern int     slu_PrintInt10(char *, int, int *);
+      |                               ^~~~~~
+[ 65%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_dsnode_dfs.c.obj
+[ 66%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_dcolumn_dfs.c.obj
+[ 66%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_dpanel_dfs.c.obj
+[ 66%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_dcopy_to_ucol.c.obj
+[ 66%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_dpivotL.c.obj
+[ 66%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ddiagonal.c.obj
+[ 67%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dGetDiagU.c.obj
+[ 67%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/clacon2.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_dcopy_to_ucol.c: In function 'ilu_dcopy_to_ucol':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_dcopy_to_ucol.c:76:54: warning: passing argument 1 of 'dmac' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     register double d_max = 0.0, d_min = 1.0 / dmach("Safe minimum");
+      |                                                      ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_dcopy_to_ucol.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_ddefs.h:226:29: note: expected 'char *' but argument is of type 'const char *'
+  226 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 67%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/scsum1.c.obj
+[ 67%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/icmax1.c.obj
+[ 67%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/scomplex.c.obj
+[ 67%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgssv.c.obj
+[ 68%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgssvx.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\clacon2.c: In function 'clacon2_':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\clacon2.c:111:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  111 |     safmin = smach("Safe minimum");
+      |                    ^~~~~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\clacon2.c:106:24: note: expected 'char *' but argument is of type 'const char *'
+  106 |     extern float smach(char *);
+      |                        ^~~~~~
+[ 68%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/csp_blas2.c.obj
+[ 68%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/csp_blas3.c.obj
+[ 68%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgscon.c.obj
+[ 68%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/clangs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssv.c: In function 'cgssv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssv.c:175:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  175 |         input_error("cgssv", &i);
+      |                     ^~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssv.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssv.c:196:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  196 |         input_error("cgssv", &i);
+      |                     ^~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssvx.c: In function 'cgssvx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssvx.c:404:24: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  404 |         smlnum = smach("Safe minimum");   /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssvx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssvx.c:474:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  474 |         input_error("cgssvx", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgssvx.c:634:29: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  634 |         if ( *rcond < smach("E") ) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c: In function 'sp_ctrsv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:118:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  118 |         input_error("sp_ctrsv", &ii);
+      |                     ^~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:270:28: warning: passing argument 1 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  270 |                     ctrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:270:33: warning: passing argument 2 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  270 |                     ctrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:26: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:270:38: warning: passing argument 3 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  270 |                     ctrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:307:28: warning: passing argument 1 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  307 |                     ctrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:307:33: warning: passing argument 2 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  307 |                     ctrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:26: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:307:38: warning: passing argument 3 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  307 |                     ctrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:349:28: warning: passing argument 1 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  349 |                     ctrsv_("L", trans, "U", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:349:40: warning: passing argument 3 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  349 |                     ctrsv_("L", trans, "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                        ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:388:28: warning: passing argument 1 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  388 |                     ctrsv_("U", trans, "N", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:388:40: warning: passing argument 3 of 'ctrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  388 |                     ctrsv_("U", trans, "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                        ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ctrsv_(char*, char*, char*, int*, complex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c: In function 'sp_cgemv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\csp_blas2.c:489:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  489 |         input_error("sp_cgemv ", &info);
+      |                     ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c: In function 'cgscon':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:111:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  111 |         input_error("cgscon", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:143:22: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  143 |             sp_ctrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:143:27: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  143 |             sp_ctrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:143:39: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  143 |             sp_ctrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:146:22: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  146 |             sp_ctrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:146:27: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  146 |             sp_ctrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:146:39: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  146 |             sp_ctrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:151:22: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  151 |             sp_ctrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:151:27: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  151 |             sp_ctrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:151:40: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  151 |             sp_ctrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:154:22: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  154 |             sp_ctrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:154:27: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  154 |             sp_ctrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgscon.c:154:40: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  154 |             sp_ctrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+[ 68%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgsequ.c.obj
+[ 69%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/claqgs.c.obj
+[ 69%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cpivotgrowth.c.obj
+[ 69%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgsrfs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsequ.c: In function 'cgsequ':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsequ.c:115:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  115 |         input_error("cgsequ", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsequ.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsequ.c:131:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  131 |     smlnum = smach("S");  /* slamch_("S"); */
+      |                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\claqgs.c: In function 'claqgs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\claqgs.c:118:19: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  118 |     small = smach("Safe minimum") / smach("Precision");
+      |                   ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\claqgs.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\claqgs.c:118:43: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  118 |     small = smach("Safe minimum") / smach("Precision");
+      |                                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 69%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgstrf.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cpivotgrowth.c: In function 'cPivotGrowth':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cpivotgrowth.c:76:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     smlnum = smach("S");
+      |                    ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cpivotgrowth.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 69%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgstrs.c.obj
+[ 70%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ccopy_to_ucol.c.obj
+[ 70%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/csnode_dfs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsrfs.c: In function 'cgsrfs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsrfs.c:213:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  213 |         input_error("cgsrfs", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsrfs.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsrfs.c:249:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  249 |     eps    = smach("Epsilon");
+      |                    ^~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsrfs.c:250:20: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  250 |     safmin = smach("Safe minimum");
+      |                    ^~~~~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c: In function 'cgstrs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:135:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  135 |         input_error("cgstrs", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:34:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:316:26: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  316 |                 sp_ctrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:316:31: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  316 |                 sp_ctrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:316:36: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  316 |                 sp_ctrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:319:26: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  319 |                 sp_ctrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:319:31: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  319 |                 sp_ctrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:319:36: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  319 |                 sp_ctrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:324:26: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  324 |                 sp_ctrsv("U", "C", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:324:31: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  324 |                 sp_ctrsv("U", "C", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:324:36: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  324 |                 sp_ctrsv("U", "C", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:327:26: warning: passing argument 1 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  327 |                 sp_ctrsv("L", "C", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:327:31: warning: passing argument 2 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  327 |                 sp_ctrsv("L", "C", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgstrs.c:327:36: warning: passing argument 3 of 'sp_ctrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  327 |                 sp_ctrsv("L", "C", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ctrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+[ 70%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/csnode_bmod.c.obj
+[ 70%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cpanel_dfs.c.obj
+[ 70%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cpanel_bmod.c.obj
+[ 70%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/creadhb.c.obj
+[ 72%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/creadrb.c.obj
+[ 72%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/creadtriple.c.obj
+[ 72%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/creadMM.c.obj
+[ 72%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ccolumn_dfs.c.obj
+[ 72%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ccolumn_bmod.c.obj
+[ 72%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cpivotL.c.obj
+[ 73%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cpruneL.c.obj
+[ 73%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cmemory.c.obj
+[ 73%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cutil.c.obj
+[ 73%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cmyblas2.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cmemory.c: In function 'cStackCompress':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cmemory.c:650:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  650 |     Glu->stack.used -= (long int) fragment;
+      |                        ^
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cmemory.c:651:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  651 |     Glu->stack.top1 -= (long int) fragment;
+      |                        ^
+[ 73%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgsisx.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cutil.c: In function 'cFillRHS':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cutil.c:387:22: warning: passing argument 2 of 'sp_cgemm' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  387 |     sp_cgemm(transc, "N", A->nrow, nrhs, A->ncol, one, A,
+      |                      ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cutil.c:36:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:224:34: note: expected 'char *' but argument is of type 'const char *'
+  224 | extern int     sp_cgemm (char *, char *, int, int, int, complex,
+      |                                  ^~~~~~
+[ 74%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cgsitrf.c.obj
+[ 74%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cldperm.c.obj
+[ 74%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_cdrop_row.c.obj
+[ 74%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_csnode_dfs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsisx.c: In function 'cgsisx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsisx.c:453:24: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  453 |         smlnum = smach("Safe minimum");  /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsisx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsisx.c:512:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  512 |         input_error("cgsisx", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cgsisx.c:724:29: warning: passing argument 1 of 'smach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  724 |         if ( *rcond < smach("E") && *info == 0) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cldperm.c: In function 'cldperm':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cldperm.c:159:24: warning: passing argument 1 of 'slu_PrintInt1' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  159 |         slu_PrintInt10("perm", n-num, &perm[num]);
+      |                        ^~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\cldperm.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:416:31: note: expected 'char *' but argument is of type 'const char *'
+  416 | extern int     slu_PrintInt10(char *, int, int *);
+      |                               ^~~~~~
+[ 74%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_ccolumn_dfs.c.obj
+[ 74%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_cpanel_dfs.c.obj
+[ 75%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_ccopy_to_ucol.c.obj
+[ 75%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_cpivotL.c.obj
+[ 75%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/cdiagonal.c.obj
+[ 75%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zlacon2.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_ccopy_to_ucol.c: In function 'ilu_ccopy_to_ucol':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_ccopy_to_ucol.c:76:53: warning: passing argument 1 of 'smac' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     register float d_max = 0.0, d_min = 1.0 / smach("Safe minimum");
+      |                                                     ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_ccopy_to_ucol.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_cdefs.h:227:28: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         float smach(char *);   /* from C99 standard, in float.h */
+      |                            ^~~~~~
+[ 75%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dzsum1.c.obj
+[ 75%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/izmax1.c.obj
+[ 76%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/dcomplex.c.obj
+[ 76%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgssv.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zlacon2.c: In function 'zlacon2_':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zlacon2.c:111:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  111 |     safmin = dmach("Safe minimum");
+      |                    ^~~~~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zlacon2.c:106:25: note: expected 'char *' but argument is of type 'const char *'
+  106 |     extern double dmach(char *);
+      |                         ^~~~~~
+[ 76%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgssvx.c.obj
+[ 76%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zsp_blas2.c.obj
+[ 76%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zsp_blas3.c.obj
+[ 76%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgscon.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssv.c: In function 'zgssv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssv.c:175:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  175 |         input_error("zgssv", &i);
+      |                     ^~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssv.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssv.c:196:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  196 |         input_error("zgssv", &i);
+      |                     ^~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssvx.c: In function 'zgssvx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssvx.c:402:24: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  402 |         smlnum = dmach("Safe minimum");   /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssvx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssvx.c:472:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  472 |         input_error("zgssvx", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgssvx.c:632:29: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  632 |         if ( *rcond < dmach("E") ) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c: In function 'sp_ztrsv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:118:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  118 |         input_error("sp_ztrsv", &ii);
+      |                     ^~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:270:28: warning: passing argument 1 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  270 |                     ztrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:270:33: warning: passing argument 2 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  270 |                     ztrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:26: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:270:38: warning: passing argument 3 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  270 |                     ztrsv_("L", "T", "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:307:28: warning: passing argument 1 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  307 |                     ztrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:307:33: warning: passing argument 2 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  307 |                     ztrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                 ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:26: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                          ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:307:38: warning: passing argument 3 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  307 |                     ztrsv_("U", "T", "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:349:28: warning: passing argument 1 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  349 |                     ztrsv_("L", trans, "U", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:349:40: warning: passing argument 3 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  349 |                     ztrsv_("L", trans, "U", &nsupc, &Lval[luptr], &nsupr,
+      |                                        ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:388:28: warning: passing argument 1 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  388 |                     ztrsv_("U", trans, "N", &nsupc, &Lval[luptr], &nsupr,
+      |                            ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:19: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                   ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:388:40: warning: passing argument 3 of 'ztrsv_' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  388 |                     ztrsv_("U", trans, "N", &nsupc, &Lval[luptr], &nsupr,
+      |                                        ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:268:33: note: expected 'char *' but argument is of type 'const char *'
+  268 | extern int ztrsv_(char*, char*, char*, int*, doublecomplex*, int*,
+      |                                 ^~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c: In function 'sp_zgemv':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zsp_blas2.c:489:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  489 |         input_error("sp_zgemv ", &info);
+      |                     ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+[ 77%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zlangs.c.obj
+[ 77%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgsequ.c.obj
+[ 77%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zlaqgs.c.obj
+[ 77%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zpivotgrowth.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c: In function 'zgscon':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:111:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  111 |         input_error("zgscon", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:143:22: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  143 |             sp_ztrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:143:27: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  143 |             sp_ztrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:143:39: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  143 |             sp_ztrsv("L", "No trans", "Unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:146:22: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  146 |             sp_ztrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:146:27: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  146 |             sp_ztrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:146:39: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  146 |             sp_ztrsv("U", "No trans", "Non-unit", L, U, &work[0], stat, info);
+      |                                       ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:151:22: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  151 |             sp_ztrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:151:27: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  151 |             sp_ztrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:151:40: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  151 |             sp_ztrsv("U", "Transpose", "Non-unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:154:22: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  154 |             sp_ztrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                      ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:154:27: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  154 |             sp_ztrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgscon.c:154:40: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  154 |             sp_ztrsv("L", "Transpose", "Unit", L, U, &work[0], stat, info);
+      |                                        ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsequ.c: In function 'zgsequ':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsequ.c:115:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  115 |         input_error("zgsequ", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsequ.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsequ.c:131:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  131 |     smlnum = dmach("S");  /* slamch_("S"); */
+      |                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zlaqgs.c: In function 'zlaqgs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zlaqgs.c:118:19: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  118 |     small = dmach("Safe minimum") / dmach("Precision");
+      |                   ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zlaqgs.c:29:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zlaqgs.c:118:43: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  118 |     small = dmach("Safe minimum") / dmach("Precision");
+      |                                           ^~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 77%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgsrfs.c.obj
+[ 79%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgstrf.c.obj
+[ 79%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgstrs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zpivotgrowth.c: In function 'zPivotGrowth':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zpivotgrowth.c:76:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     smlnum = dmach("S");
+      |                    ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zpivotgrowth.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsrfs.c: In function 'zgsrfs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsrfs.c:213:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  213 |         input_error("zgsrfs", &i);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsrfs.c:30:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsrfs.c:249:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  249 |     eps    = dmach("Epsilon");
+      |                    ^~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsrfs.c:250:20: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  250 |     safmin = dmach("Safe minimum");
+      |                    ^~~~~~~~~~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 79%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zcopy_to_ucol.c.obj
+[ 79%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zsnode_dfs.c.obj
+[ 79%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zsnode_bmod.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c: In function 'zgstrs':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:135:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  135 |         input_error("zgstrs", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:34:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:316:26: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  316 |                 sp_ztrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:316:31: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  316 |                 sp_ztrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:316:36: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  316 |                 sp_ztrsv("U", "T", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:319:26: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  319 |                 sp_ztrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:319:31: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  319 |                 sp_ztrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:319:36: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  319 |                 sp_ztrsv("L", "T", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:324:26: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  324 |                 sp_ztrsv("U", "C", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:324:31: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  324 |                 sp_ztrsv("U", "C", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:324:36: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  324 |                 sp_ztrsv("U", "C", "N", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:327:26: warning: passing argument 1 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  327 |                 sp_ztrsv("L", "C", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                          ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:26: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                          ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:327:31: warning: passing argument 2 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  327 |                 sp_ztrsv("L", "C", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                               ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:34: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgstrs.c:327:36: warning: passing argument 3 of 'sp_ztrsv' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  327 |                 sp_ztrsv("L", "C", "U", L, U, &Bmat[(size_t)k * (size_t)ldb], stat, info);
+      |                                    ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:219:42: note: expected 'char *' but argument is of type 'const char *'
+  219 | extern int     sp_ztrsv (char *, char *, char *, SuperMatrix *,
+      |                                          ^~~~~~
+[ 79%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zpanel_dfs.c.obj
+[ 80%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zpanel_bmod.c.obj
+[ 80%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zreadhb.c.obj
+[ 80%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zreadrb.c.obj
+[ 80%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zreadtriple.c.obj
+[ 80%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zreadMM.c.obj
+[ 80%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zcolumn_dfs.c.obj
+[ 81%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zcolumn_bmod.c.obj
+[ 81%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zpivotL.c.obj
+[ 81%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zpruneL.c.obj
+[ 81%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zmemory.c.obj
+[ 81%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zutil.c.obj
+[ 82%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zmyblas2.c.obj
+[ 82%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgsisx.c.obj
+[ 82%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zgsitrf.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zmemory.c: In function 'zStackCompress':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zmemory.c:654:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  654 |     Glu->stack.used -= (long int) fragment;
+      |                        ^
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zmemory.c:655:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  655 |     Glu->stack.top1 -= (long int) fragment;
+      |                        ^
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zutil.c: In function 'zFillRHS':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zutil.c:387:22: warning: passing argument 2 of 'sp_zgemm' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  387 |     sp_zgemm(transc, "N", A->nrow, nrhs, A->ncol, one, A,
+      |                      ^~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zutil.c:36:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:224:34: note: expected 'char *' but argument is of type 'const char *'
+  224 | extern int     sp_zgemm (char *, char *, int, int, int, doublecomplex,
+      |                                  ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsisx.c: In function 'zgsisx':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsisx.c:452:24: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  452 |         smlnum = dmach("Safe minimum");  /* lamch_("Safe minimum"); */
+      |                        ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsisx.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 82%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zldperm.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsisx.c:511:21: warning: passing argument 1 of 'input_error' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  511 |         input_error("zgsisx", &ii);
+      |                     ^~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:367:28: note: expected 'char *' but argument is of type 'const char *'
+  367 | extern int     input_error(char *, int *);
+      |                            ^~~~~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zgsisx.c:723:29: warning: passing argument 1 of 'dmach' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  723 |         if ( *rcond < dmach("E") && *info == 0) *info = A->ncol + 1;
+      |                             ^~~
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 82%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_zdrop_row.c.obj
+[ 82%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_zsnode_dfs.c.obj
+[ 83%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_zcolumn_dfs.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zldperm.c: In function 'zldperm':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zldperm.c:159:24: warning: passing argument 1 of 'slu_PrintInt1' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  159 |         slu_PrintInt10("perm", n-num, &perm[num]);
+      |                        ^~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:95,
+                 from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\zldperm.c:22:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_util.h:416:31: note: expected 'char *' but argument is of type 'const char *'
+  416 | extern int     slu_PrintInt10(char *, int, int *);
+      |                               ^~~~~~
+[ 83%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_zpanel_dfs.c.obj
+[ 83%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_zcopy_to_ucol.c.obj
+[ 83%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/ilu_zpivotL.c.obj
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_zcopy_to_ucol.c: In function 'ilu_zcopy_to_ucol':
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_zcopy_to_ucol.c:76:54: warning: passing argument 1 of 'dmac' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   76 |     register double d_max = 0.0, d_min = 1.0 / dmach("Safe minimum");
+      |                                                      ^~~~~~~~~~~~~~
+In file included from C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\ilu_zcopy_to_ucol.c:23:
+C:\Users\ewtra\gridlab-d\third_party\SuperLU\SRC\slu_zdefs.h:227:29: note: expected 'char *' but argument is of type 'const char *'
+  227 | extern         double dmach(char *);   /* from C99 standard, in float.h */
+      |                             ^~~~~~
+[ 83%] Building C object third_party/SuperLU/SRC/CMakeFiles/superlu.dir/zdiagonal.c.obj
+[ 83%] Linking C static library ..\..\..\lib\static\libsuperlu.a
+[ 83%] Built target superlu
+[ 83%] Building CXX object generators/CMakeFiles/generators.dir/battery.cpp.obj
+[ 83%] Building CXX object powerflow/CMakeFiles/powerflow.dir/billdump.cpp.obj
+[ 83%] Building CXX object generators/CMakeFiles/generators.dir/central_dg_control.cpp.obj
+[ 83%] Building CXX object powerflow/CMakeFiles/powerflow.dir/capacitor.cpp.obj
+[ 83%] Building CXX object tape/CMakeFiles/tape.dir/collector.cpp.obj
+[ 83%] Building CXX object generators/CMakeFiles/generators.dir/controller_dg.cpp.obj
+[ 83%] Building CXX object tape/CMakeFiles/tape.dir/file.cpp.obj
+[ 84%] Building CXX object powerflow/CMakeFiles/powerflow.dir/currdump.cpp.obj
+[ 84%] Building CXX object tape/CMakeFiles/tape.dir/group_recorder.cpp.obj
+[ 86%] Building CXX object generators/CMakeFiles/generators.dir/diesel_dg.cpp.obj
+[ 86%] Building CXX object powerflow/CMakeFiles/powerflow.dir/emissions.cpp.obj
+[ 86%] Building CXX object powerflow/CMakeFiles/powerflow.dir/fault_check.cpp.obj
+[ 87%] Building CXX object tape/CMakeFiles/tape.dir/metrics_collector.cpp.obj
+[ 87%] Building CXX object tape/CMakeFiles/tape.dir/metrics_collector_writer.cpp.obj
+[ 87%] Building CXX object generators/CMakeFiles/generators.dir/energy_storage.cpp.obj
+[ 87%] Building CXX object generators/CMakeFiles/generators.dir/init.cpp.obj
+[ 87%] Building CXX object powerflow/CMakeFiles/powerflow.dir/fuse.cpp.obj
+[ 87%] Building CXX object generators/CMakeFiles/generators.dir/inverter.cpp.obj
+[ 87%] Building CXX object tape/CMakeFiles/tape.dir/violation_recorder.cpp.obj
+[ 87%] Building CXX object generators/CMakeFiles/generators.dir/inverter_dyn.cpp.obj
+[ 87%] Building CXX object powerflow/CMakeFiles/powerflow.dir/impedance_dump.cpp.obj
+[ 87%] Building CXX object generators/CMakeFiles/generators.dir/main.cpp.obj
+[ 87%] Building CXX object tape/CMakeFiles/tape.dir/histogram.cpp.obj
+[ 87%] Building CXX object powerflow/CMakeFiles/powerflow.dir/jsondump.cpp.obj
+[ 88%] Building CXX object generators/CMakeFiles/generators.dir/rectifier.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\generators\main.cpp:20:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 89%] Building CXX object powerflow/CMakeFiles/powerflow.dir/init.cpp.obj
+[ 89%] Building CXX object tape/CMakeFiles/tape.dir/loadshape.cpp.obj
+[ 89%] Building CXX object generators/CMakeFiles/generators.dir/solar.cpp.obj
+[ 89%] Building CXX object tape/CMakeFiles/tape.dir/main.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 89%] Building CXX object powerflow/CMakeFiles/powerflow.dir/line_configuration.cpp.obj
+[ 90%] Building CXX object tape/CMakeFiles/tape.dir/memory.cpp.obj
+[ 90%] Building CXX object generators/CMakeFiles/generators.dir/sync_ctrl.cpp.obj
+[ 90%] Building CXX object powerflow/CMakeFiles/powerflow.dir/line.cpp.obj
+[ 90%] Building CXX object tape/CMakeFiles/tape.dir/multi_recorder.cpp.obj
+[ 90%] Building CXX object generators/CMakeFiles/generators.dir/windturb_dg.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\tape\main.cpp:9:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 90%] Building CXX object tape/CMakeFiles/tape.dir/player.cpp.obj
+[ 90%] Building CXX object powerflow/CMakeFiles/powerflow.dir/line_spacing.cpp.obj
+[ 90%] Building CXX object powerflow/CMakeFiles/powerflow.dir/link.cpp.obj
+[ 90%] Building CXX object tape/CMakeFiles/tape.dir/recorder.cpp.obj
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 91%] Building CXX object powerflow/CMakeFiles/powerflow.dir/load.cpp.obj
+[ 91%] Building CXX object powerflow/CMakeFiles/powerflow.dir/load_tracker.cpp.obj
+[ 91%] Building CXX object powerflow/CMakeFiles/powerflow.dir/main.cpp.obj
+[ 91%] Building CXX object tape/CMakeFiles/tape.dir/shaper.cpp.obj
+[ 91%] Building CXX object powerflow/CMakeFiles/powerflow.dir/meter.cpp.obj
+[ 91%] Linking CXX shared library ..\bin\generators.dll
+[ 91%] Building CXX object powerflow/CMakeFiles/powerflow.dir/motor.cpp.obj
+[ 91%] Building CXX object tape/CMakeFiles/tape.dir/tape.cpp.obj
+[ 91%] Building CXX object powerflow/CMakeFiles/powerflow.dir/node.cpp.obj
+In file included from C:\Users\ewtra\gridlab-d\powerflow\main.cpp:8:
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:113:25: warning: 'callback' initialized and declared 'extern'
+  113 | CDECL EXTERN CALLBACKS *callback INIT(NULL);
+      |                         ^~~~~~~~
+[ 93%] Building CXX object powerflow/CMakeFiles/powerflow.dir/overhead_line_conductor.cpp.obj
+[ 93%] Built target generators
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:12: warning: 'gld_major' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |            ^~~~~~~~~
+C:/Users/ewtra/gridlab-d/gldcore/gridlabd.h:2381:29: warning: 'gld_minor' initialized and declared 'extern'
+ 2381 | EXPORT int gld_major=MAJOR, gld_minor=MINOR;
+      |                             ^~~~~~~~~
+[ 93%] Building CXX object powerflow/CMakeFiles/powerflow.dir/overhead_line.cpp.obj
+[ 93%] Building CXX object powerflow/CMakeFiles/powerflow.dir/performance_motor.cpp.obj
+[ 93%] Building CXX object powerflow/CMakeFiles/powerflow.dir/powerflow.cpp.obj
+[ 93%] Building CXX object powerflow/CMakeFiles/powerflow.dir/powerflow_library.cpp.obj
+In file included from C:/Users/ewtra/gridlab-d/cmake-build/headers/gld_complex.h:28,
+                 from C:\Users\ewtra\gridlab-d\powerflow\solver_nr.h:8,
+                 from C:\Users\ewtra\gridlab-d\powerflow\node.cpp:55:
+C:/Users/ewtra/gridlab-d/cmake-build/headers/property.h: In member function 'char* charbuf<size>::token(char*, const char*, char**)':
+C:/Users/ewtra/gridlab-d/gldcore/platform.h:45:26: error: 'class charbuf<size>' has no member named 'strtok_r' [-Wtemplate-body]
+   45 |         #define strtok_s strtok_r
+      |                          ^~~~~~~~
+C:/Users/ewtra/gridlab-d/cmake-build/headers/property.h:106:86: note: in expansion of macro 'strtok_s'
+  106 |     inline char *token(char *from, const char *delim, char **context) { return this->strtok_s(from, delim, context); };
+      |                                                                                      ^~~~~~~~
+mingw32-make[2]: *** [powerflow\CMakeFiles\powerflow.dir\build.make:349: powerflow/CMakeFiles/powerflow.dir/node.cpp.obj] Error 1
+mingw32-make[2]: *** Waiting for unfinished jobs....
+mingw32-make[1]: *** [CMakeFiles\Makefile2:3409: powerflow/CMakeFiles/powerflow.dir/all] Error 2
+mingw32-make[1]: *** Waiting for unfinished jobs....
+[ 94%] Linking CXX shared library ..\bin\tape.dll
+[ 94%] Built target tape
+mingw32-make: *** [Makefile:155: all] Error 2
+-- Install configuration: ""
+-- Up-to-date: C:/gridlab-d/bin/gridlabd.sh
+-- Up-to-date: C:/gridlab-d/bin/gridlabd.bat
+-- Up-to-date: C:/gridlab-d/include/class.h
+-- Up-to-date: C:/gridlab-d/include/gld_complex.h
+-- Up-to-date: C:/gridlab-d/include/debug.h
+-- Up-to-date: C:/gridlab-d/include/enduse.h
+-- Up-to-date: C:/gridlab-d/include/exception.h
+-- Up-to-date: C:/gridlab-d/include/loadshape.h
+-- Up-to-date: C:/gridlab-d/include/lock.h
+-- Up-to-date: C:/gridlab-d/include/module.h
+-- Up-to-date: C:/gridlab-d/include/object.h
+-- Installing: C:/gridlab-d/include/property.h
+-- Up-to-date: C:/gridlab-d/include/schedule.h
+-- Up-to-date: C:/gridlab-d/include/test.h
+-- Up-to-date: C:/gridlab-d/include/build.h
+-- Up-to-date: C:/gridlab-d/include/version.h
+-- Up-to-date: C:/gridlab-d/share/tzinfo.txt
+-- Up-to-date: C:/gridlab-d/share/unitfile.txt
+-- Up-to-date: C:/gridlab-d/share/about.htm
+-- Up-to-date: C:/gridlab-d/share/COPYRIGHT
+-- Up-to-date: C:/gridlab-d/share/debugger.conf
+-- Up-to-date: C:/gridlab-d/share/eula.htm
+-- Up-to-date: C:/gridlab-d/share/favicon.ico
+-- Up-to-date: C:/gridlab-d/share/gnuplot.conf
+-- Up-to-date: C:/gridlab-d/share/gridlabd.conf
+-- Up-to-date: C:/gridlab-d/share/gridlabd.css
+-- Up-to-date: C:/gridlab-d/share/gridlabd.h
+-- Up-to-date: C:/gridlab-d/share/gridlabd.htm
+-- Up-to-date: C:/gridlab-d/share/gridlabd.jpg
+-- Up-to-date: C:/gridlab-d/share/gridlabd.js
+-- Up-to-date: C:/gridlab-d/share/gridlabd.syn
+-- Up-to-date: C:/gridlab-d/share/LICENSE
+-- Up-to-date: C:/gridlab-d/share/mingw.conf
+-- Up-to-date: C:/gridlab-d/share/STATUS
+-- Up-to-date: C:/gridlab-d/share/capacitor_b.png
+-- Up-to-date: C:/gridlab-d/share/capacitor_g.png
+-- Up-to-date: C:/gridlab-d/share/capacitor_k.png
+-- Up-to-date: C:/gridlab-d/share/capacitor_r.png
+-- Up-to-date: C:/gridlab-d/share/load_b.png
+-- Up-to-date: C:/gridlab-d/share/load_g.png
+-- Up-to-date: C:/gridlab-d/share/load_k.png
+-- Up-to-date: C:/gridlab-d/share/load_r.png
+-- Up-to-date: C:/gridlab-d/share/meter_g.png
+-- Up-to-date: C:/gridlab-d/share/node_b.png
+-- Up-to-date: C:/gridlab-d/share/node_g.png
+-- Up-to-date: C:/gridlab-d/share/node_k.png
+-- Up-to-date: C:/gridlab-d/share/node_r.png
+-- Up-to-date: C:/gridlab-d/share/regulator_b.png
+-- Up-to-date: C:/gridlab-d/share/regulator_g.png
+-- Up-to-date: C:/gridlab-d/share/regulator_k.png
+-- Up-to-date: C:/gridlab-d/share/regulator_r.png
+-- Up-to-date: C:/gridlab-d/share/switch_b.png
+-- Up-to-date: C:/gridlab-d/share/switch_g.png
+-- Up-to-date: C:/gridlab-d/share/switch_k.png
+-- Up-to-date: C:/gridlab-d/share/switch_r.png
+-- Up-to-date: C:/gridlab-d/share/transformer_b.png
+-- Up-to-date: C:/gridlab-d/share/transformer_g.png
+-- Up-to-date: C:/gridlab-d/share/transformer_k.png
+-- Up-to-date: C:/gridlab-d/share/transformer_r.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_b.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_g.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_k.png
+-- Up-to-date: C:/gridlab-d/share/triplex_meter_r.png
+-- Up-to-date: C:/gridlab-d/share/climate_csvreader_example.glm
+-- Up-to-date: C:/gridlab-d/share/collector_example.glm
+-- Up-to-date: C:/gridlab-d/share/diesel_deltamode_load_player_A.csv
+-- Up-to-date: C:/gridlab-d/share/diesel_deltamode_load_player_B.csv
+-- Up-to-date: C:/gridlab-d/share/diesel_deltamode_load_player_C.csv
+-- Up-to-date: C:/gridlab-d/share/house_HVAC_example.glm
+-- Up-to-date: C:/gridlab-d/share/IEEE_13_Node_Test_Feeder.glm
+-- Up-to-date: C:/gridlab-d/share/IEEE_13_Node_With_Houses.glm
+-- Up-to-date: C:/gridlab-d/share/passive_controller_example.glm
+-- Up-to-date: C:/gridlab-d/share/random_fault_generator_example.glm
+-- Up-to-date: C:/gridlab-d/share/residential_zipload_example.glm
+-- Up-to-date: C:/gridlab-d/share/Standard_Weather.csv
+-- Up-to-date: C:/gridlab-d/share/subsecond_diesel_generator_example.glm
+-- Up-to-date: C:/gridlab-d/share/taxonomy_feeder_R1-12.47-1.glm
+-- Up-to-date: C:/gridlab-d/share/transactive_controller_example.glm
+-- Up-to-date: C:/gridlab-d/share/WA-Seattle.tmy2
+-- Up-to-date: C:/gridlab-d/share/WA-Yakima.tmy2
+-- Up-to-date: C:/gridlab-d/share/waterheater_example.glm
+-- Up-to-date: C:/gridlab-d/share/weather.csv
+-- Up-to-date: C:/gridlab-d/share/wind_turbine_example.glm
+-- Up-to-date: C:/gridlab-d/share/gridlabd.htm
+-- Up-to-date: C:/gridlab-d/share/doc/COPYRIGHT
+-- Up-to-date: C:/gridlab-d/share/doc/LICENSE
+-- Installing: C:/gridlab-d/lib/static/libassert.dll.a
+-- Installing: C:/gridlab-d/bin/assert.dll
+-- Installing: C:/gridlab-d/lib/static/libclimate.dll.a
+-- Installing: C:/gridlab-d/bin/climate.dll
+-- Installing: C:/gridlab-d/lib/static/libcommercial.dll.a
+-- Installing: C:/gridlab-d/bin/commercial.dll
+-- Installing: C:/gridlab-d/lib/static/libconnection.dll.a
+-- Installing: C:/gridlab-d/bin/connection.dll
+-- Installing: C:/gridlab-d/lib/static/libgenerators.dll.a
+-- Installing: C:/gridlab-d/bin/generators.dll
+-- Installing: C:/gridlab-d/lib/static/libmarket.dll.a
+-- Installing: C:/gridlab-d/bin/market.dll
+-- Installing: C:/gridlab-d/lib/static/libmysql.dll.a
+-- Installing: C:/gridlab-d/bin/mysql.dll
+-- Installing: C:/gridlab-d/lib/static/liboptimize.dll.a
+-- Installing: C:/gridlab-d/bin/optimize.dll
+CMake Error at cmake_install.cmake:264 (file):
+  file INSTALL cannot find
+  "C:/Users/ewtra/gridlab-d/cmake-build/bin/powerflow.dll": No error.
+
+
+-bash: /c/gridlab-d/bin/gridlabd.exe: No such file or directory
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$

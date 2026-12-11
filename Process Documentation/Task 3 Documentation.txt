@@ -1,0 +1,105 @@
+================================================================================
+PSU EE 5/430 - TASK 3 WRITTEN DOCUMENTATION & ENGINEERING NOTES
+Project: Loads Modeling Using GridLAB-D (Section 4: Select & Verify Transformer)
+================================================================================
+
+1. SIZING BASIS & STARTING CANDIDATE SELECTION (SECTION 4.1)
+--------------------------------------------------------------------------------
+- Coincident Apparent Power Method:
+  At every 1-minute timestamp t (1,440 intervals across 2025-09-01), total
+  coincident demand is computed by summing active powers and reactive powers
+  separately prior to taking the complex magnitude:
+      S_coinc(t) = sqrt( (sum P(t))^2 + (sum Q(t))^2 )
+  Individual non-coincident house peaks are NOT added together because they
+  occur at different times of day.
+
+- Reference Measurement Point:
+  Consistent with Section 4.1, transformer sizing and nameplate loading (%)
+  are evaluated at the transformer primary input terminals (shared_xfmr.power_in)
+  so that internal transformer impedance losses (Z = 0.01 + j0.06 p.u.) are
+  accounted for in the apparent-power loading check.
+
+- Standard Candidate Selection Logic:
+  Because no separate manufacturer catalog was provided in the Canvas package,
+  standard ANSI/IEEE single-phase pole-mounted distribution transformer ratings
+  (10 kVA, 15 kVA, 25 kVA; 7.2 kV primary / 120-240 V center-tapped secondary)
+  were evaluated.
+  * Maximum coincident primary apparent demand from Task 2 (25 kVA baseline)
+    occurs in Case 1 (Constant Power, 100% P) at 11.1674 kVA (11.1208 kW +
+    j1.0186 kVAR at 2025-09-01 02:42:00 PDT).
+  * Starting / Selected Candidate: 15 kVA (the smallest standard rating at or
+    above the worst-case coincident apparent demand).
+  * Step-Down Verification Candidate: 10 kVA (next smaller standard rating).
+  * Baseline Reference: 25 kVA (evaluated in Task 2).
+
+2. CANDIDATE TRANSFORMER CONFIGURATION & VERIFICATION CASES (SECTION 4.2)
+--------------------------------------------------------------------------------
+- Transformer Object Configuration (shared_xfmr / candidate_xfmr_config):
+  * connect_type: SINGLE_PHASE_CENTER_TAPPED
+  * install_type: POLETOP
+  * primary_voltage: 7200.0 V (Phase AN)
+  * secondary_voltage: 120.0 V L-N / 240.0 V L-L (Phase AS)
+  * power_rating & powerA_rating: 15.0 kVA (selected) and 10.0 kVA (step-down)
+  * impedance: 0.01 + 0.06j p.u. (on each candidate's own kVA base)
+
+- Acceptance Criteria Evaluated Across All 4 ZIP Cases (1,440 1-min intervals):
+  1. Solver convergence (ExitCode = 0; non-convergent runs reported separately).
+  2. Nameplate apparent-power loading <= 100.0% at all timestamps (0 overload min).
+  3. Monitored service voltages within ANSI Range A limits of 0.95-1.05 p.u.
+     (228.0-252.0 V line-to-line voltage_12; 114.0-126.0 V line-to-neutral).
+
+3. VERIFICATION RESULTS & PHYSICAL INTERPRETATION (SECTIONS 4.2 & 4.3)
+--------------------------------------------------------------------------------
+- 15 kVA Candidate (PASS - Recommended Rating):
+  * Converges cleanly across all four ZIP load models with zero GridLAB-D
+    overload warnings and zero voltage violations.
+  * Worst-case peak loading occurs in Case 1 (Constant Power) at 74.24%
+    (11.1356 kVA = 11.0691 kW + j1.2153 kVAR at 02:42:00 PDT), leaving an
+    operating margin of 25.76% (3.8644 kVA) below the 15.0 kVA nameplate limit.
+    (Note: Peak primary demand is 0.0318 kVA lower than on the 25 kVA baseline
+    because slightly lower secondary voltage—237.292 V vs. 238.429 V—reduces
+    the resistive water-heater element power P_wh proportional to V^2.)
+  * Across Cases 2-4, voltage-dependent household load reduction lowers peak
+    transformer loading further:
+      - Case 2 (Constant Current):   74.12% (11.1178 kVA, 25.88% margin)
+      - Case 4 (Mixed ZIP):          74.05% (11.1082 kVA, 25.95% margin)
+      - Case 3 (Constant Impedance): 73.91% (11.0861 kVA, 26.09% margin)
+  * Minimum service line-to-line voltage across all four cases is 237.292 V
+    (0.9887 p.u., Case 1), well above the 228.0 V (0.95 p.u.) lower limit, and
+    maximum service voltage is 239.470 V (0.9978 p.u. <= 1.05 p.u.).
+
+- 10 kVA Candidate (FAIL - Next Smaller Candidate):
+  * Converges across all four ZIP cases (ExitCode = 0), confirming that failure
+    is a confirmed physical nameplate loading violation rather than a numerical
+    solver issue.
+  * Violates the 100% nameplate apparent-power limit in all four ZIP cases
+    during the early-morning coincident water-heater + household demand peak,
+    with its first limiting condition occurring at 2025-09-01 02:41:00 PDT and
+    persisting for 2 discrete 1-minute intervals (02:41:00 and 02:42:00 PDT):
+      - Case 1 (Constant Power):     110.93% peak (11.0932 kVA; 110.89% @ 02:41)
+      - Case 2 (Constant Current):   110.68% peak (11.0678 kVA; 110.68% @ 02:41)
+      - Case 4 (Mixed ZIP):          110.52% peak (11.0520 kVA; 110.52% @ 02:41)
+      - Case 3 (Constant Impedance): 110.17% peak (11.0168 kVA; 110.13% @ 02:41)
+  * Service voltages on the 10 kVA unit remain within 0.95-1.05 p.u. (minimum
+    V_12 = 235.771 V = 0.9824 p.u.); therefore, apparent-power nameplate
+    rating—not steady-state under-voltage—is the binding constraint that
+    eliminates the 10 kVA candidate.
+
+4. METHODOLOGICAL DISCLOSURES & STUDY LIMITATIONS (SECTIONS 4.2 & 5.1)
+--------------------------------------------------------------------------------
+- Interval Counting Convention:
+  Overload duration is estimated by counting discrete 1-minute simulation
+  intervals (60 s step, 1,440 samples/day) in which |S_in(t)| > S_rated.
+- Thermal & Insulation Life Disclaimer:
+  Exceeding 100% nameplate kVA for 2 minutes represents a violation of this
+  project's deterministic sizing criterion; it does NOT constitute an IEEE
+  C57.91 top-oil/winding hotspot temperature or insulation loss-of-life
+  calculation.
+- Single-Day & Load Scope Limitations:
+  This sizing recommendation (15 kVA) applies strictly to the simulated
+  24-hour September day (2025-09-01) with fixed initial tank temperatures
+  (120.0 degF), disabled space heating/cooling (HVAC = OFF), no EV charging,
+  and no multi-year load growth allowance. Year-round seasonal peaks (summer
+  air conditioning or winter electric space heating) would require a larger
+  transformer rating.
+================================================================================

@@ -1,0 +1,74 @@
+GridLab-D/
+├── gridlab-d-6.0.zip                                       # Original GridLAB-D Windows source/release archive
+│
+├── Datasets From Canvas/                                   # Unmodified course data archives & extracted folders
+│   ├── house_profiles_datasets.zip                         # Original Canvas archive of household kW profiles
+│   ├── water_draw_profiles.zip                             # Original Canvas archive of hot-water draw profiles
+│   ├── house_profiles_datasets/                            # Extracted raw household real-power CSVs
+│   └── water_draw_profiles/                                # Extracted raw water-heater GPM draw CSVs
+│
+├── GridLab-D Simulation/                                   # Active GridLAB-D working directory
+│   ├── run_task1.ps1                                       # Task 1 input audit, VA player converter & GLD runner
+│   ├── run_task2.ps1                                       # Task 2 4-case ZIP model generator & GLD runner
+│   ├── task1_three_houses.glm                              # Task 1 baseline 3-house GridLAB-D model
+│   ├── task2_case1_const_power.glm                         # Task 2 Case 1 model (100% Constant Power)
+│   ├── task2_case2_const_current.glm                       # Task 2 Case 2 model (100% Constant Current)
+│   ├── task2_case3_const_impedance.glm                     # Task 2 Case 3 model (100% Constant Impedance)
+│   ├── task2_case4_mixed_zip.glm                           # Task 2 Case 4 model (40% Z / 30% I / 30% P)
+│   ├── gridlabd.xml                                        # GridLAB-D runtime state/module dump
+│   ├── Input/
+│   │   ├── house_profile_17.csv                            # Raw House 1 demand (kW, 1,440 1-min rows)
+│   │   ├── house_profile_64.csv                            # Raw House 2 demand (kW, 1,440 1-min rows)
+│   │   ├── house_profile_103.csv                           # Raw House 3 demand (kW, 1,440 1-min rows)
+│   │   ├── house_17_va.player                              # Converted House 1 apparent power (VA @ 0.95 pf)
+│   │   ├── house_64_va.player                              # Converted House 2 apparent power (VA @ 0.95 pf)
+│   │   ├── house_103_va.player                             # Converted House 3 apparent power (VA @ 0.95 pf)
+│   │   ├── water_draw_17.csv                               # House 1 hot-water draw profile (gpm)
+│   │   ├── water_draw_64.csv                               # House 2 hot-water draw profile (gpm)
+│   │   └── water_draw_103.csv                              # House 3 hot-water draw profile (gpm)
+│   └── Output/
+│       ├── Task1/                                          # Task 1 baseline verification recorder CSVs
+│       │   ├── task1_transformer_power.csv                 # Shared transformer power_in & power_out
+│       │   ├── task1_house1_meter.csv                      # House 1 combined P, Q, and V_12
+│       │   ├── task1_house2_meter.csv                      # House 2 combined P, Q, and V_12
+│       │   ├── task1_house3_meter.csv                      # House 3 combined P, Q, and V_12
+│       │   └── task1_house1_shell_check.csv                # Verification that house shell load = 0 W
+│       └── Task2/                                          # Task 2 4-case ZIP simulation recorder CSVs
+│           ├── case1_const_power/                          # Case 1 (Z=0.0, I=0.0, P=1.0)
+│           │   ├── task2_case1_const_power_transformer.csv             # Primary/secondary S, losses, I_pri
+│           │   ├── task2_case1_const_power_xfmr_secondary_meter.csv    # Secondary bus P, Q, V_12/1/2, I_1/2/N
+│           │   ├── task2_case1_const_power_house1_meter.csv            # House 1 service P, Q, V_12/1/2, I_1/2/N
+│           │   ├── task2_case1_const_power_house2_meter.csv            # House 2 service P, Q, V_12/1/2, I_1/2/N
+│           │   ├── task2_case1_const_power_house3_meter.csv            # House 3 service P, Q, V_12/1/2, I_1/2/N
+│           │   ├── task2_case1_const_power_house1_wh.csv               # House 1 water heater power, temp, gpm
+│           │   ├── task2_case1_const_power_house2_wh.csv               # House 2 water heater power, temp, gpm
+│           │   └── task2_case1_const_power_house3_wh.csv               # House 3 water heater power, temp, gpm
+│           ├── case2_const_current/                        # Case 2 (Z=0.0, I=1.0, P=0.0)
+│           │   └── task2_case2_const_current_*.csv         # Same 8 recorder channels prefixed per case
+│           ├── case3_const_impedance/                      # Case 3 (Z=1.0, I=0.0, P=0.0)
+│           │   └── task2_case3_const_impedance_*.csv       # Same 8 recorder channels prefixed per case
+│           └── case4_mixed_zip/                            # Case 4 (Z=0.4, I=0.3, P=0.3)
+│               └── task2_case4_mixed_zip_*.csv             # Same 8 recorder channels prefixed per case
+│
+├── Python Script And Outputs/                              # Post-processing script, figures & summary tables
+│   ├── task2_analysis_and_plots.py                         # Task 2 validation, metrics & plotting script
+│   ├── fig1_task2_house_and_wh_profiles.png                # Raw base profiles vs. total service demand
+│   ├── fig2_task2_water_heater_physics.png                 # Water-heater draw, tank temp & element power
+│   ├── fig3_task2_source_to_service_balance.png            # Power balance, transformer losses & V_12 check
+│   ├── fig4_task2_coincident_vs_noncoincident.png          # Non-coincident house peaks vs. coincident peak
+│   ├── fig5_task2_zip_comparison_profiles.png              # 4-case ZIP kVA & voltage time-series comparison
+│   ├── fig6_task2_zip_summary_bars.png                     # 4-case ZIP peak kVA, energy & min voltage bars
+│   ├── task2_validation_and_peaks_summary.csv              # Baseline power residuals, peaks & coincidence factor
+│   ├── task2_zip_comparison_table.csv                      # Full 4-case ZIP numerical comparison table
+│   ├── task2_numerical_report.txt                          # Formatted numerical report exported by Python
+│   └── Python Consol Output.txt                            # Saved Spyder console printout
+│
+├── Process Documentation/                                  # Written engineering explanations & report text
+│   ├── Task 1 documentation.txt                            # Task 1 model setup, conversions & validation notes
+│   └── Task 2 Documentation.txt                            # Task 2 physics analysis, boundaries & README text
+│
+├── Project Description/                                    # Course assignment prompt & clarifications
+│   ├── GridLAB-D Project.pdf                               # Official PSU EE 5/430 project specification
+│   └── Discord Discussion.txt                              # Course Q&A and clarification notes
+│
+├── Onelines Diagram/                                       # Feeder & service

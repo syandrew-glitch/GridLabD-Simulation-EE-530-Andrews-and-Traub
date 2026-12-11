@@ -1,0 +1,29 @@
+INPUT AUDIT, OBJECT ASSIGNMENT TABLE & METADATA (TASK 1)
+========================================================================================================================
+
+1. SIMULATION METADATA & DATA AUDIT
+------------------------------------------------------------------------------------------------------------------------
+- Software Version:       GridLAB-D 5.3.0-20095 (1b2e463:HEAD) 64-bit WINDOWS RELEASE
+- Simulation Window:      2025-09-01 00:00:00 to 2025-09-02 00:00:00 (PST+8PDT), 60-second timestep (1,440 intervals)
+- Determinism:            Deterministic execution; no random schedules or stochastic parameters used
+- Data Quality Audit:     All six raw CSV datasets (17, 64, 103) contain 1,440 consecutive 1-minute records with zero
+                          missing (NaN), negative, or invalid entries
+- Unit Conversion & PF:   Nominal household real power (P_nom in kW) converted to apparent power (S_nom in VA) using
+                          S_nom = (P_nom * 1000) / 0.95 under the assumed 0.95 lagging power factor
+- Nominal Voltages:       Primary: 7,200 V L-N | Secondary: 120 V L-N (240 V L-L)
+- Water Heater Settings:  Location = INSIDE; Tank Volume = 50.0 gal; Setpoint = 120.0 degF; Initial Temp = 120.0 degF;
+                          Deadband = 2.0 degF; Heating Element = 4.5 kW; Inlet Water = 60.0 degF;
+                          Tank UA = 3.3 Btu/(h*degF)
+- Host Shell Settings:    HVAC (heating, auxiliary, cooling, fan), thermostat control, and implicit end-uses disabled
+                          (0 W shell load verified)
+
+2. INPUT FILE & OBJECT ASSIGNMENT TABLE
+------------------------------------------------------------------------------------------------------------------------
+Service | Raw File (Input/)     | Raw Unit   | Player File (Input/) & Unit         | GridLAB-D Object & Property                
+--------+-----------------------+------------+-------------------------------------+--------------------------------------------
+House 1 | house_profile_17.csv  | kW (P_nom) | house_17_va.player (VA @ 0.95 pf)   | house1_load (triplex_load -> base_power_12)
+House 1 | water_draw_17.csv     | gpm        | water_draw_17.csv (gpm, unchanged)  | house1_wh (waterheater -> water_demand)    
+House 2 | house_profile_64.csv  | kW (P_nom) | house_64_va.player (VA @ 0.95 pf)   | house2_load (triplex_load -> base_power_12)
+House 2 | water_draw_64.csv     | gpm        | water_draw_64.csv (gpm, unchanged)  | house2_wh (waterheater -> water_demand)    
+House 3 | house_profile_103.csv | kW (P_nom) | house_103_va.player (VA @ 0.95 pf)  | house3_load (triplex_load -> base_power_12)
+House 3 | water_draw_103.csv    | gpm        | water_draw_103.csv (gpm, unchanged) | house3_wh (waterheater -> water_demand)

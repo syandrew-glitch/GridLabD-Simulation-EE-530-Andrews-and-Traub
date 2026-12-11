@@ -1,0 +1,143 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\ewtra> cd "C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation"
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> Unblock-File .\run_task1.ps1, .\run_task2.ps1
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> dir
+
+
+    Directory: C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-r---         12/8/2026   2:06 PM                Input
+d-r---         12/8/2026   4:59 PM                Output
+-a----         12/8/2026   4:59 PM         127755 gridlabd.xml
+-a----         12/8/2026   5:46 PM           9412 run_task1.ps1
+-a----         12/8/2026   5:46 PM          10063 run_task2.ps1
+-a----         12/8/2026   2:20 PM           6366 task1_three_houses.glm
+-a----         12/8/2026   5:01 PM           7699 task2_case1_const_power.glm
+-a----         12/8/2026   5:01 PM           7717 task2_case2_const_current.glm
+-a----         12/8/2026   5:01 PM           7735 task2_case3_const_impedance.glm
+-a----         12/8/2026   5:01 PM           7693 task2_case4_mixed_zip.glm
+
+
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> .\run_task1.ps1
+Auditing Task 1 input datasets and generating VA .player files...
+  Verified Profile #17: 1,440 clean rows -> Input\house_17_va.player
+  Verified Profile #64: 1,440 clean rows -> Input\house_64_va.player
+  Verified Profile #103: 1,440 clean rows -> Input\house_103_va.player
+
+Running task1_three_houses.glm...
+
+WARNING  [INIT] : unable to access current process info, err code 5--job not added to process map
+WARNING  [INIT] : no processor available to avoid overloading--job not added to process map
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed Task 1 successfully (Exit code: 0). Outputs saved in .\Output\Task1\
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> dir ".\Output\Task1"
+
+
+    Directory: C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation\Output\Task1
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         12/8/2026   5:48 PM          88914 task1_house1_meter.csv
+-a----         12/8/2026   5:48 PM          44950 task1_house1_shell_check.csv
+-a----         12/8/2026   5:48 PM          88813 task1_house2_meter.csv
+-a----         12/8/2026   5:48 PM          88959 task1_house3_meter.csv
+-a----         12/8/2026   5:48 PM          87496 task1_transformer_power.csv
+
+
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> .\run_task2.ps1
+
+Running case1_const_power (Constant Power (100% P))...
+
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case1_const_power -> Output\Task2\case1_const_power\task2_case1_const_power_*.csv
+
+Running case2_const_current (Constant Current (100% I))...
+
+WARNING  [INIT] : unable to access current process info, err code 87--job not added toprocess map
+WARNING  [INIT] : no processor available to avoid overloading--job not added to process map
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case2_const_current -> Output\Task2\case2_const_current\task2_case2_const_current_*.csv
+
+Running case3_const_impedance (Constant Impedance (100% Z))...
+
+WARNING  [INIT] : unable to access current process info, err code 87--job not added toprocess map
+WARNING  [INIT] : no processor available to avoid overloading--job not added to process map
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case3_const_impedance -> Output\Task2\case3_const_impedance\task2_case3_const_impedance_*.csv
+
+Running case4_mixed_zip (Mixed ZIP (40% Z / 30% I / 30% P))...
+
+WARNING  [INIT] : unable to access current process info, err code 87--job not added toprocess map
+WARNING  [INIT] : no processor available to avoid overloading--job not added to process map
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : house_e: no climate data found, using static data
+WARNING  [INIT] : waterheater::init() : height and diameter were not specified, defaulting to 3.78 ft
+WARNING  [INIT] : The external solver solver_KLU could not be found, defaulting to superLU
+Completed case4_mixed_zip -> Output\Task2\case4_mixed_zip\task2_case4_mixed_zip_*.csv
+
+All 4 Task 2 ZIP simulation cases completed successfully!
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> dir ".\Output\Task2\case1_const_power"
+
+
+    Directory: C:\Users\ewtra\Desktop\GridLab-D\GridLab-D
+    Simulation\Output\Task2\case1_const_power
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         12/8/2026   5:48 PM         205635 task2_case1_const_power_house1_meter
+                                                  .csv
+-a----         12/8/2026   5:48 PM          62265 task2_case1_const_power_house1_wh.cs
+                                                  v
+-a----         12/8/2026   5:48 PM         205468 task2_case1_const_power_house2_meter
+                                                  .csv
+-a----         12/8/2026   5:48 PM          62351 task2_case1_const_power_house2_wh.cs
+                                                  v
+-a----         12/8/2026   5:48 PM         204884 task2_case1_const_power_house3_meter
+                                                  .csv
+-a----         12/8/2026   5:48 PM          62547 task2_case1_const_power_house3_wh.cs
+                                                  v
+-a----         12/8/2026   5:48 PM         140350 task2_case1_const_power_transformer.
+                                                  csv
+-a----         12/8/2026   5:48 PM         202980 task2_case1_const_power_xfmr_seconda
+                                                  ry_meter.csv
+
+
+PS C:\Users\ewtra\Desktop\GridLab-D\GridLab-D Simulation> cd "C:\Users\ewtra\Desktop\GridLab-D\Python Script And Outputs"
+PS C:\Users\ewtra\Desktop\GridLab-D\Python Script And Outputs> python .\task2_analysis_and_plots.py
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.
+PS C:\Users\ewtra\Desktop\GridLab-D\Python Script And Outputs>

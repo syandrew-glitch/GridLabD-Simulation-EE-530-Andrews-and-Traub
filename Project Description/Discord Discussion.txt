@@ -1,0 +1,35 @@
+I'm having a hard time downloading grid-lab D, I tried all weekend, not sure why it isnt working. 
+I only get to here and it fails... I try to uninstall and delete all the files and start from the beginning, but I still get this error...
+Image
+juliancello (they/them) — 11/30/2026 1:23 PM
+Are you installing from a .dmg file or in powershell?
+buddy — 11/30/2026 1:31 PM
+install wsl
+Dani — 11/30/2026 1:55 PM
+From the githib windows exe
+Midrar — 11/30/2026 2:15 PM
+It seems like you are already inside the folder. Do 
+dir
+ to list the files in your current path and share the output. You should find a Gridlab-d executable file there.
+Since it is installed in C Program Files, that means it is available system-wide. Open your CMD and type gridlabd --version anywhere. If it outputs a version, then it is installed.
+Dani — 11/30/2026 10:53 PM
+The only executable file I think I see is uninstall.exe
+Soham Kalbag — 12/1/2026 11:23 AM
+when installing gridlab from the exe, did you check the install to PATH box?
+jrglegend — 12/3/2026 9:54 PM
+For the GridlabD, do we have a list of transformers to choose from for task 3? Or do we just pick a size arbitrarily?
+@Midrar
+Matt — 12/4/2026 11:26 AM
+I used one from a catalog of transformers from a manufacturer. Might be able to rummage around and find some from one you know.
+Alec Starker — 12/6/2026 9:31 PM
+@Midrar What exactly would you like us to put in the github repository for the gridlab project? So far I've added the glm file, the chosen water/house profiles and the python scripts i used. The assignment pdf asks for "supporting output data" which is vague
+Midrar — Yesterday at 10:35 AM
+include your figures as well in the Github repo.
+Alec Starker — Yesterday at 11:26 AM
+not the output csv files too? to be fair, I have like 90 of them
+90 csv files. only 8 graphs
+Midrar — Yesterday at 11:31 AM
+Correct.
+PeppyMoss [BN],  — Yesterday at 3:51 PM
+I managed to condense my repo to 80 files total so 90 csv files doesn't sound so bad!
+

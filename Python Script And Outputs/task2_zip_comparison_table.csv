@@ -1,0 +1,5 @@
+Case,Peak_Coincident_kW,Peak_Coincident_kVAR,Peak_Coincident_kVA,Peak_Timestamp,Peak_Xfmr_Loading_Pct_of_25kVA,Min_Service_V12_V,Min_Service_V12_pu,Max_Service_V12_V,Min_Service_VLN_V,Max_Service_VLN_V,Max_Primary_Current_A,Max_Secondary_Leg_Current_A,Max_Secondary_Neutral_Current_A,Daily_Total_Energy_kWh,Daily_Reactive_Energy_kVARh,Daily_Xfmr_Energy_Loss_kWh,Daily_WH_Total_Energy_kWh
+Case 1: Constant Power (100% P),11.1208,1.0186,11.1674,2025-09-01 02:42:00,44.67,238.429,0.9935,239.679,119.215,119.84,1.551,46.531,0.0,52.567,14.884,0.0691,8.55
+Case 2: Constant Current (100% I),11.1114,0.9886,11.1553,2025-09-01 02:41:00,44.62,238.433,0.9935,239.681,119.217,119.841,1.549,46.48,0.0,52.454,14.84,0.0689,8.55
+Case 3: Constant Impedance (100% Z),11.0928,1.0077,11.1385,2025-09-01 02:42:00,44.55,238.438,0.9935,239.68,119.219,119.84,1.547,46.41,0.0,52.339,14.806,0.0686,8.55
+Case 4: Mixed ZIP (40Z/30I/30P),11.1053,1.0126,11.1514,2025-09-01 02:42:00,44.61,238.434,0.9935,239.68,119.217,119.84,1.549,46.464,0.0,52.442,14.839,0.0688,8.55

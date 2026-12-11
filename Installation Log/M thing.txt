@@ -1,0 +1,455 @@
+
+ewtra@Eric_Traubs_PC MINGW64 ~
+ pacman -Syu pacman -Syu --noconfirm
+-bash: $'\302\226\302\226\302\226\302\226\302\226': command not found
+
+ewtra@Eric_Traubs_PC MINGW64 ~
+$ pacman -S --needed --noconfirm base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-xerces-c mingw-w64-x86_64-dlfcn
+:: There are 15 members in group mingw-w64-x86_64-toolchain:
+:: Repository mingw64
+   1) mingw-w64-x86_64-binutils  2) mingw-w64-x86_64-crt  3) mingw-w64-x86_64-gcc  4) mingw-w64-x86_64-gdb
+   5) mingw-w64-x86_64-gdb-multiarch  6) mingw-w64-x86_64-headers  7) mingw-w64-x86_64-libgomp
+   8) mingw-w64-x86_64-libmangle  9) mingw-w64-x86_64-libstdc++  10) mingw-w64-x86_64-libwinpthread
+   11) mingw-w64-x86_64-make  12) mingw-w64-x86_64-pkgconf  13) mingw-w64-x86_64-tools
+   14) mingw-w64-x86_64-winpthreads  15) mingw-w64-x86_64-winstorecompat
+
+Enter a selection (default=all):
+resolving dependencies...
+looking for conflicting packages...
+
+Packages (84) binutils-2.47-1  bison-3.8.2-5  diffutils-3.12-1  dos2unix-7.5.7-1  flex-2.6.4-4  m4-1.4.21-1
+              make-4.4.1-3  mingw-w64-x86_64-brotli-1.2.0-1  mingw-w64-x86_64-bzip2-1.0.8-4
+              mingw-w64-x86_64-c-ares-1.34.8-1  mingw-w64-x86_64-ca-certificates-20260816-1
+              mingw-w64-x86_64-cc-libs-16.2.0-4  mingw-w64-x86_64-cppdap-1.65.r11.g6464cd7-1
+              mingw-w64-x86_64-curl-8.22.0-1  mingw-w64-x86_64-expat-2.8.5-1  mingw-w64-x86_64-gcc-libs-16.2.0-4
+              mingw-w64-x86_64-gettext-runtime-1.0-1  mingw-w64-x86_64-gmp-6.3.0-2
+              mingw-w64-x86_64-gnutls-3.8.13-3  mingw-w64-x86_64-icu-78.3-4  mingw-w64-x86_64-isl-0.28-1
+              mingw-w64-x86_64-jsoncpp-1.9.8-1  mingw-w64-x86_64-libarchive-3.8.9-6
+              mingw-w64-x86_64-libatomic-16.2.0-4  mingw-w64-x86_64-libb2-0.98.1-3
+              mingw-w64-x86_64-libffi-3.8.0-1  mingw-w64-x86_64-libgcc-16.2.0-4
+              mingw-w64-x86_64-libiconv-1.19-1  mingw-w64-x86_64-libidn2-2.3.8-4
+              mingw-w64-x86_64-libpsl-0.21.5-3  mingw-w64-x86_64-libquadmath-16.2.0-4
+              mingw-w64-x86_64-libssh2-1.11.1-2  mingw-w64-x86_64-libsystre-1.0.2-3
+              mingw-w64-x86_64-libtasn1-4.21.0-1  mingw-w64-x86_64-libtre-0.9.0-2
+              mingw-w64-x86_64-libunistring-1.4.2-1  mingw-w64-x86_64-libuv-1.53.0-1
+              mingw-w64-x86_64-lz4-1.10.0-1  mingw-w64-x86_64-mpc-1.4.1-1  mingw-w64-x86_64-mpdecimal-4.0.1-3
+              mingw-w64-x86_64-mpfr-4.2.2-3  mingw-w64-x86_64-ncurses-6.6-4  mingw-w64-x86_64-nettle-4.0-1
+              mingw-w64-x86_64-nghttp2-1.70.0-1  mingw-w64-x86_64-nghttp3-1.18.0-1
+              mingw-w64-x86_64-ngtcp2-1.25.0-1  mingw-w64-x86_64-ninja-1.13.2-1
+              mingw-w64-x86_64-openssl-3.6.4-1  mingw-w64-x86_64-p11-kit-0.26.5-1
+              mingw-w64-x86_64-pcre2-10.48-3  mingw-w64-x86_64-python-3.14.7-1
+              mingw-w64-x86_64-readline-8.3.003-1  mingw-w64-x86_64-rhash-1.4.6-1
+              mingw-w64-x86_64-sqlite3-3.53.4-1  mingw-w64-x86_64-tcl-8.6.18-1  mingw-w64-x86_64-termcap-1.3.1-7
+              mingw-w64-x86_64-tk-8.6.18-1  mingw-w64-x86_64-tzdata-2026d-1
+              mingw-w64-x86_64-windows-default-manifest-20260815-1  mingw-w64-x86_64-wineditline-2.208-1
+              mingw-w64-x86_64-xxhash-0.8.4-1  mingw-w64-x86_64-xz-5.8.4-1  mingw-w64-x86_64-zlib-1.3.2-2
+              mingw-w64-x86_64-zstd-1.5.7-2  patch-2.8-2  base-devel-2026.08-3  mingw-w64-x86_64-binutils-2.47-3
+              mingw-w64-x86_64-cmake-4.4.3-3  mingw-w64-x86_64-crt-14.0.0.r426.g4564ee4b5-1
+              mingw-w64-x86_64-dlfcn-1.4.2-1  mingw-w64-x86_64-gcc-16.2.0-4  mingw-w64-x86_64-gdb-18.1-3
+              mingw-w64-x86_64-gdb-multiarch-18.1-3  mingw-w64-x86_64-headers-14.0.0.r426.g4564ee4b5-1
+              mingw-w64-x86_64-libgomp-16.2.0-4  mingw-w64-x86_64-libmangle-14.0.0.r426.g4564ee4b5-1
+              mingw-w64-x86_64-libstdc++-16.2.0-4  mingw-w64-x86_64-libwinpthread-14.0.0.r426.g4564ee4b5-1
+              mingw-w64-x86_64-make-4.4.1-5  mingw-w64-x86_64-pkgconf-1~3.0.7-1
+              mingw-w64-x86_64-tools-14.0.0.r426.g4564ee4b5-1
+              mingw-w64-x86_64-winpthreads-14.0.0.r426.g4564ee4b5-1
+              mingw-w64-x86_64-winstorecompat-14.0.0.r426.g4564ee4b5-1  mingw-w64-x86_64-xerces-c-3.3.0-4
+
+Total Download Size:    184.51 MiB
+Total Installed Size:  1162.33 MiB
+
+:: Proceed with installation? [Y/n]
+:: Retrieving packages...
+ mingw-w64-x86_64-cmake-4.4.3-3-any      10.5 MiB  2.58 MiB/s 00:04 [#####################################] 100%
+ mingw-w64-x86_64-openssl-3.6.4-1-any     7.9 MiB  1005 KiB/s 00:08 [#####################################] 100%
+ mingw-w64-x86_64-gdb-multiarch-18...     6.8 MiB  1384 KiB/s 00:05 [#####################################] 100%
+ mingw-w64-x86_64-gcc-16.2.0-4-any       46.3 MiB  4.33 MiB/s 00:11 [#####################################] 100%
+ mingw-w64-x86_64-headers-14.0.0.r...     6.6 MiB  1548 KiB/s 00:04 [#####################################] 100%
+ mingw-w64-x86_64-binutils-2.47-3-any     6.3 MiB  1599 KiB/s 00:04 [#####################################] 100%
+ binutils-2.47-1-x86_64                   6.0 MiB  1905 KiB/s 00:03 [#####################################] 100%
+ mingw-w64-x86_64-gdb-18.1-3-any          5.1 MiB  1915 KiB/s 00:03 [#####################################] 100%
+ mingw-w64-x86_64-crt-14.0.0.r426....     3.8 MiB  1841 KiB/s 00:02 [#####################################] 100%
+ mingw-w64-x86_64-xerces-c-3.3.0-4-any    2.7 MiB  1624 KiB/s 00:02 [#####################################] 100%
+ mingw-w64-x86_64-icu-78.3-4-any         22.9 MiB  1475 KiB/s 00:16 [#####################################] 100%
+ mingw-w64-x86_64-python-3.14.7-1-any    26.3 MiB  1671 KiB/s 00:16 [#####################################] 100%
+ mingw-w64-x86_64-tcl-8.6.18-1-any        2.7 MiB  1904 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-sqlite3-3.53.4-1-any    2.4 MiB  1403 KiB/s 00:02 [#####################################] 100%
+ mingw-w64-x86_64-libarchive-3.8.9...     2.1 MiB  1318 KiB/s 00:02 [#####################################] 100%
+ mingw-w64-x86_64-tk-8.6.18-1-any         2.0 MiB  1453 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-gnutls-3.8.13-3-any     2.3 MiB  1311 KiB/s 00:02 [#####################################] 100%
+ mingw-w64-x86_64-curl-8.22.0-1-any    1728.6 KiB  1503 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-libunistring-1.4...   849.4 KiB  1090 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-ncurses-6.6-4-any    1571.1 KiB  1243 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-isl-0.28-1-any       1497.2 KiB  1159 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-libstdc++-16.2.0...   778.7 KiB   972 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-pcre2-10.48-3-any    1412.7 KiB  1063 KiB/s 00:01 [#####################################] 100%
+ bison-3.8.2-5-x86_64                   777.2 KiB  1203 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-gmp-6.3.0-2-any       577.8 KiB  1235 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-zstd-1.5.7-2-any      654.2 KiB  1076 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-libiconv-1.19-1-any   728.5 KiB  1097 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-p11-kit-0.26.5-1-any  635.6 KiB   982 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-nettle-4.0-1-any      563.9 KiB   918 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-mpfr-4.2.2-3-any      541.6 KiB   947 KiB/s 00:01 [#####################################] 100%
+ make-4.4.1-3-x86_64                    502.6 KiB   700 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-readline-8.3.003...   502.5 KiB   700 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-cppdap-1.65.r11....   517.4 KiB   676 KiB/s 00:01 [#####################################] 100%
+ dos2unix-7.5.7-1-x86_64                450.2 KiB   970 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-brotli-1.2.0-1-any    444.5 KiB   958 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-gettext-runtime-...   417.3 KiB  1196 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-xz-5.8.4-1-any        423.5 KiB   834 KiB/s 00:01 [#####################################] 100%
+ diffutils-3.12-1-x86_64                385.3 KiB   785 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-ca-certificates-...   393.5 KiB   705 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-c-ares-1.34.8-1-any   313.9 KiB   756 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-tools-14.0.0.r42...   347.1 KiB   584 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-libssh2-1.11.1-2-any  311.2 KiB   575 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-ngtcp2-1.25.0-1-any   309.4 KiB   582 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-libgomp-16.2.0-4-any  305.1 KiB   644 KiB/s 00:00 [#####################################] 100%
+ flex-2.6.4-4-x86_64                    303.5 KiB  1163 KiB/s 00:00 [#####################################] 100%
+ m4-1.4.21-1-x86_64                     252.6 KiB   834 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-rhash-1.4.6-1-any     227.3 KiB   719 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libuv-1.53.0-1-any    222.3 KiB   693 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-tzdata-2026d-1-any    220.8 KiB   721 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-jsoncpp-1.9.8-1-any   201.6 KiB   470 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libtasn1-4.21.0-...   199.1 KiB   561 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-nghttp2-1.70.0-1-any  200.7 KiB   525 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-expat-2.8.5-1-any     191.3 KiB   559 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-ninja-1.13.2-1-any    186.4 KiB   543 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libquadmath-16.2...   175.2 KiB   534 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libidn2-2.3.8-4-any   171.6 KiB   541 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-lz4-1.10.0-1-any      166.9 KiB   494 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-mpdecimal-4.0.1-...   155.9 KiB   411 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-xxhash-0.8.4-1-any    151.0 KiB   493 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-pkgconf-1~3.0.7-...   146.1 KiB   541 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-nghttp3-1.18.0-1-any  137.9 KiB   434 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-mpc-1.4.1-1-any       137.4 KiB   424 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-make-4.4.1-5-any      126.9 KiB   404 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-zlib-1.3.2-2-any      109.8 KiB   355 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libpsl-0.21.5-3-any    94.4 KiB   282 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-bzip2-1.0.8-4-any      93.2 KiB   241 KiB/s 00:00 [#####################################] 100%
+ patch-2.8-2-x86_64                      88.8 KiB   242 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libtre-0.9.0-2-any     81.1 KiB   257 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libgcc-16.2.0-4-any    75.4 KiB   225 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-wineditline-2.20...    60.0 KiB   182 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-winpthreads-14.0...    44.6 KiB   162 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libffi-3.8.0-1-any     50.5 KiB   172 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libwinpthread-14...    31.0 KiB  94.1 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-termcap-1.3.1-7-any    27.3 KiB  96.0 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libatomic-16.2.0...    25.0 KiB   103 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-winstorecompat-1...    26.0 KiB  45.8 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-libb2-0.98.1-3-any     24.2 KiB  44.6 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-dlfcn-1.4.2-1-any      17.1 KiB  40.5 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libsystre-1.0.2-...     8.5 KiB  38.9 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-libmangle-14.0.0...    23.1 KiB  30.2 KiB/s 00:01 [#####################################] 100%
+ mingw-w64-x86_64-windows-default-...     2.6 KiB  8.75 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-cc-libs-16.2.0-4-any    2.3 KiB  7.59 KiB/s 00:00 [#####################################] 100%
+ mingw-w64-x86_64-gcc-libs-16.2.0-...     2.3 KiB  6.70 KiB/s 00:00 [#####################################] 100%
+ base-devel-2026.08-3-any              1810.0   B  6.47 KiB/s 00:00 [#####################################] 100%
+ Total (84/84)                          184.5 MiB  7.04 MiB/s 00:26 [#####################################] 100%
+(84/84) checking keys in keyring                                    [#####################################] 100%
+(84/84) checking package integrity                                  [#####################################] 100%
+(84/84) loading package files                                       [#####################################] 100%
+(84/84) checking for file conflicts                                 [#####################################] 100%
+(84/84) checking available disk space                               [#####################################] 100%
+:: Processing package changes...
+( 1/84) installing binutils                                         [#####################################] 100%
+( 2/84) installing m4                                               [#####################################] 100%
+( 3/84) installing bison                                            [#####################################] 100%
+( 4/84) installing diffutils                                        [#####################################] 100%
+( 5/84) installing dos2unix                                         [#####################################] 100%
+( 6/84) installing flex                                             [#####################################] 100%
+( 7/84) installing make                                             [#####################################] 100%
+( 8/84) installing patch                                            [#####################################] 100%
+Optional dependencies for patch
+    ed: for patch -e functionality
+( 9/84) installing base-devel                                       [#####################################] 100%
+(10/84) installing mingw-w64-x86_64-libwinpthread                   [#####################################] 100%
+(11/84) installing mingw-w64-x86_64-libatomic                       [#####################################] 100%
+(12/84) installing mingw-w64-x86_64-libgcc                          [#####################################] 100%
+(13/84) installing mingw-w64-x86_64-tzdata                          [#####################################] 100%
+(14/84) installing mingw-w64-x86_64-libstdc++                       [#####################################] 100%
+(15/84) installing mingw-w64-x86_64-libquadmath                     [#####################################] 100%
+(16/84) installing mingw-w64-x86_64-cc-libs                         [#####################################] 100%
+(17/84) installing mingw-w64-x86_64-libiconv                        [#####################################] 100%
+(18/84) installing mingw-w64-x86_64-gettext-runtime                 [#####################################] 100%
+(19/84) installing mingw-w64-x86_64-zlib                            [#####################################] 100%
+(20/84) installing mingw-w64-x86_64-zstd                            [#####################################] 100%
+(21/84) installing mingw-w64-x86_64-binutils                        [#####################################] 100%
+(22/84) installing mingw-w64-x86_64-headers                         [#####################################] 100%
+(23/84) installing mingw-w64-x86_64-crt                             [#####################################] 100%
+(24/84) installing mingw-w64-x86_64-gmp                             [#####################################] 100%
+(25/84) installing mingw-w64-x86_64-isl                             [#####################################] 100%
+(26/84) installing mingw-w64-x86_64-mpfr                            [#####################################] 100%
+(27/84) installing mingw-w64-x86_64-mpc                             [#####################################] 100%
+(28/84) installing mingw-w64-x86_64-windows-default-manifest        [#####################################] 100%
+(29/84) installing mingw-w64-x86_64-winpthreads                     [#####################################] 100%
+(30/84) installing mingw-w64-x86_64-gcc                             [#####################################] 100%
+Optional dependencies for mingw-w64-x86_64-gcc
+    mingw-w64-x86_64-libatomic [installed]
+    mingw-w64-x86_64-libgomp: OpenMP [pending]
+    mingw-w64-x86_64-libquadmath: Quad Math [installed]
+(31/84) installing mingw-w64-x86_64-expat                           [#####################################] 100%
+(32/84) installing mingw-w64-x86_64-bzip2                           [#####################################] 100%
+(33/84) installing mingw-w64-x86_64-wineditline                     [#####################################] 100%
+(34/84) installing mingw-w64-x86_64-pcre2                           [#####################################] 100%
+(35/84) installing mingw-w64-x86_64-libtre                          [#####################################] 100%
+(36/84) installing mingw-w64-x86_64-libsystre                       [#####################################] 100%
+(37/84) installing mingw-w64-x86_64-ncurses                         [#####################################] 100%
+(38/84) installing mingw-w64-x86_64-libffi                          [#####################################] 100%
+(39/84) installing mingw-w64-x86_64-mpdecimal                       [#####################################] 100%
+(40/84) installing mingw-w64-x86_64-openssl                         [#####################################] 100%
+Optional dependencies for mingw-w64-x86_64-openssl
+    mingw-w64-x86_64-ca-certificates [pending]
+(41/84) installing mingw-w64-x86_64-tcl                             [#####################################] 100%
+(42/84) installing mingw-w64-x86_64-sqlite3                         [#####################################] 100%
+(43/84) installing mingw-w64-x86_64-tk                              [#####################################] 100%
+(44/84) installing mingw-w64-x86_64-libb2                           [#####################################] 100%
+(45/84) installing mingw-w64-x86_64-xz                              [#####################################] 100%
+(46/84) installing mingw-w64-x86_64-python                          [#####################################] 100%
+(47/84) installing mingw-w64-x86_64-libgomp                         [#####################################] 100%
+(48/84) installing mingw-w64-x86_64-gcc-libs                        [#####################################] 100%
+(49/84) installing mingw-w64-x86_64-termcap                         [#####################################] 100%
+(50/84) installing mingw-w64-x86_64-readline                        [#####################################] 100%
+(51/84) installing mingw-w64-x86_64-xxhash                          [#####################################] 100%
+(52/84) installing mingw-w64-x86_64-gdb                             [#####################################] 100%
+Optional dependencies for mingw-w64-x86_64-gdb
+    mingw-w64-x86_64-python-pygments: for syntax highlighting
+(53/84) installing mingw-w64-x86_64-gdb-multiarch                   [#####################################] 100%
+Optional dependencies for mingw-w64-x86_64-gdb-multiarch
+    mingw-w64-x86_64-python-pygments: for syntax highlighting
+(54/84) installing mingw-w64-x86_64-libmangle                       [#####################################] 100%
+(55/84) installing mingw-w64-x86_64-make                            [#####################################] 100%
+(56/84) installing mingw-w64-x86_64-pkgconf                         [#####################################] 100%
+(57/84) installing mingw-w64-x86_64-tools                           [#####################################] 100%
+(58/84) installing mingw-w64-x86_64-winstorecompat                  [#####################################] 100%
+(59/84) installing mingw-w64-x86_64-cppdap                          [#####################################] 100%
+(60/84) installing mingw-w64-x86_64-c-ares                          [#####################################] 100%
+(61/84) installing mingw-w64-x86_64-brotli                          [#####################################] 100%
+(62/84) installing mingw-w64-x86_64-libunistring                    [#####################################] 100%
+(63/84) installing mingw-w64-x86_64-libidn2                         [#####################################] 100%
+(64/84) installing mingw-w64-x86_64-libpsl                          [#####################################] 100%
+(65/84) installing mingw-w64-x86_64-libtasn1                        [#####################################] 100%
+(66/84) installing mingw-w64-x86_64-p11-kit                         [#####################################] 100%
+(67/84) installing mingw-w64-x86_64-ca-certificates                 [#####################################] 100%
+(68/84) installing mingw-w64-x86_64-libssh2                         [#####################################] 100%
+(69/84) installing mingw-w64-x86_64-nghttp2                         [#####################################] 100%
+(70/84) installing mingw-w64-x86_64-nettle                          [#####################################] 100%
+(71/84) installing mingw-w64-x86_64-gnutls                          [#####################################] 100%
+(72/84) installing mingw-w64-x86_64-ngtcp2                          [#####################################] 100%
+(73/84) installing mingw-w64-x86_64-nghttp3                         [#####################################] 100%
+(74/84) installing mingw-w64-x86_64-curl                            [#####################################] 100%
+(75/84) installing mingw-w64-x86_64-jsoncpp                         [#####################################] 100%
+(76/84) installing mingw-w64-x86_64-lz4                             [#####################################] 100%
+(77/84) installing mingw-w64-x86_64-libarchive                      [#####################################] 100%
+(78/84) installing mingw-w64-x86_64-libuv                           [#####################################] 100%
+(79/84) installing mingw-w64-x86_64-ninja                           [#####################################] 100%
+(80/84) installing mingw-w64-x86_64-rhash                           [#####################################] 100%
+(81/84) installing mingw-w64-x86_64-cmake                           [#####################################] 100%
+(82/84) installing mingw-w64-x86_64-icu                             [#####################################] 100%
+(83/84) installing mingw-w64-x86_64-xerces-c                        [#####################################] 100%
+(84/84) installing mingw-w64-x86_64-dlfcn                           [#####################################] 100%
+:: Running post-transaction hooks...
+(1/1) Updating the info directory file...
+
+ewtra@Eric_Traubs_PC MINGW64 ~
+$ cd /c/Users/ewtra/gridlab-d
+rm -rf cmake-build
+mkdir cmake-build && cd cmake-build
+cmake -G "MinGW Makefiles" -DCMAKE_INSTALL_PREFIX=/c/gridlab-d ..
+cmake --build . -j8
+cmake --install .
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/msys64/mingw64/bin/cc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/msys64/mingw64/bin/c++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Found GNU compiler
+-- Found Git: C:/Program Files/Git/cmd/git.exe (found version "2.56.1.windows.2")
+-- Looking for include file arpa/inet.h
+-- Looking for include file arpa/inet.h - not found
+-- Looking for include file fcntl.h
+-- Looking for include file fcntl.h - found
+-- Looking for include file float.h
+-- Looking for include file float.h - found
+-- Looking for include file inttypes.h
+-- Looking for include file inttypes.h - found
+-- Looking for include file limits.h
+-- Looking for include file limits.h - found
+-- Looking for include file malloc.h
+-- Looking for include file malloc.h - found
+-- Looking for include file math.h
+-- Looking for include file math.h - found
+-- Looking for include file memory.h
+-- Looking for include file memory.h - found
+-- Looking for include file netdb.h
+-- Looking for include file netdb.h - not found
+-- Looking for include file netinet/in.h
+-- Looking for include file netinet/in.h - not found
+-- Looking for include file sched.h
+-- Looking for include file sched.h - found
+-- Looking for include file stddef.h
+-- Looking for include file stddef.h - found
+-- Looking for include file stdint.h
+-- Looking for include file stdint.h - found
+-- Looking for include file stdlib.h
+-- Looking for include file stdlib.h - found
+-- Looking for include file string.h
+-- Looking for include file string.h - found
+-- Looking for include file strings.h
+-- Looking for include file strings.h - found
+-- Looking for include file sys/ioctl.h
+-- Looking for include file sys/ioctl.h - not found
+-- Looking for include file sys/param.h
+-- Looking for include file sys/param.h - found
+-- Looking for include file sys/socket.h
+-- Looking for include file sys/socket.h - not found
+-- Looking for include file sys/timeb.h
+-- Looking for include file sys/timeb.h - found
+-- Looking for include file sys/time.h
+-- Looking for include file sys/time.h - found
+-- Looking for include file unistd.h
+-- Looking for include file unistd.h - found
+-- Looking for include file wchar.h
+-- Looking for include file wchar.h - found
+-- Looking for include file curses.h
+-- Looking for include file curses.h - not found
+-- Looking for include file ncursesw/curses.h
+-- Looking for include file ncursesw/curses.h - found
+-- Looking for include file ncursesw.h
+-- Looking for include file ncursesw.h - not found
+-- Looking for include file ncurses/curses.h
+-- Looking for include file ncurses/curses.h - found
+-- Looking for include file ncurses.h
+-- Looking for include file ncurses.h - not found
+-- Looking for include file dlfcn.h
+-- Looking for include file dlfcn.h - found
+-- Looking for include file sys/ioctl.h
+-- Looking for include file sys/ioctl.h - not found
+-- Looking for include file sys/param.h
+-- Looking for include file sys/param.h - found
+-- Looking for include file sys/socket.h
+-- Looking for include file sys/socket.h - not found
+-- Looking for include file sys/stat.h
+-- Looking for include file sys/stat.h - found
+-- Looking for include file sys/timeb.h
+-- Looking for include file sys/timeb.h - found
+-- Looking for include file sys/time.h
+-- Looking for include file sys/time.h - found
+-- Looking for include file sys/types.h
+-- Looking for include file sys/types.h - found
+-- Looking for madvise
+-- Looking for madvise - not found
+-- Looking for error_at_line
+-- Looking for error_at_line - not found
+-- Looking for malloc
+-- Looking for malloc - found
+-- Looking for mktime
+-- Looking for mktime - found
+-- Looking for realloc
+-- Looking for realloc - found
+-- Looking for strftime
+-- Looking for strftime - found
+-- Looking for strtod
+-- Looking for strtod - found
+-- Looking for vprintf
+-- Looking for vprintf - found
+-- Looking for alarm
+-- Looking for alarm - found
+-- Looking for atexit
+-- Looking for atexit - found
+-- Looking for ftime
+-- Looking for ftime - found
+-- Looking for getcwd
+-- Looking for getcwd - found
+-- Looking for gethostbyname
+-- Looking for gethostbyname - not found
+-- Looking for gettimeofday
+-- Looking for gettimeofday - found
+-- Looking for inet_ntoa
+-- Looking for inet_ntoa - not found
+-- Looking for memset
+-- Looking for memset - found
+-- Looking for mkdir
+-- Looking for mkdir - found
+-- Looking for putenv
+-- Looking for putenv - found
+-- Looking for select
+-- Looking for select - not found
+-- Looking for setenv
+-- Looking for setenv - not found
+-- Looking for socket
+-- Looking for socket - not found
+-- Looking for strchr
+-- Looking for strchr - found
+-- Looking for strcspn
+-- Looking for strcspn - found
+-- Looking for strerror
+-- Looking for strerror - found
+-- Looking for strpbrk
+-- Looking for strpbrk - found
+-- Looking for strrchr
+-- Looking for strrchr - found
+-- Looking for strstr
+-- Looking for strstr - found
+-- Looking for strtol
+-- Looking for strtol - found
+-- Looking for tzset
+-- Looking for tzset - found
+-- Looking for gethrtime
+-- Looking for gethrtime - not found
+-- Looking for floor
+-- Looking for floor - found
+-- Looking for pow
+-- Looking for pow - found
+-- Looking for sqrt
+-- Looking for sqrt - found
+-- Looking for bindprocessor
+-- Looking for bindprocessor - not found
+-- Looking for thread_policy_set
+-- Looking for thread_policy_set - not found
+-- Looking for sched_setaffinity
+-- Looking for sched_setaffinity - not found
+-- Looking for sched_getaffinity
+-- Looking for sched_getaffinity - not found
+-- Looking for THREAD_AFFINITY_POLICY
+-- Looking for THREAD_AFFINITY_POLICY - not found
+-- Looking for THREAD_AFFINITY_TAG_NULL
+-- Looking for THREAD_AFFINITY_TAG_NULL - not found
+-- Looking for __GNU_LIBRARY__
+-- Looking for __GNU_LIBRARY__ - not found
+-- Looking for _GNU_SOURCE
+-- Looking for _GNU_SOURCE - not found
+-- Using Powershell to detect build data.
+-- Generating build.h: revision 20236 (e1841e1e:master)
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found XercesC: C:/msys64/mingw64/lib/libxerces-c.dll.a (found suitable version "3.3.0", minimum required is "3.2.0")
+-- Looking for cbreak in C:/msys64/mingw64/lib/libncurses.a
+-- Looking for cbreak in C:/msys64/mingw64/lib/libncurses.a - found
+-- Looking for nodelay in C:/msys64/mingw64/lib/libncurses.a
+-- Looking for nodelay in C:/msys64/mingw64/lib/libncurses.a - found
+-- Found Curses: C:/msys64/mingw64/lib/libncurses.a
+CMake Error at cmake-build/_deps/dlfcn-win32-src/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 has been removed from CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+  Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+
+
+-- Configuring incomplete, errors occurred!
+mingw32-make: Makefile: No such file or directory
+mingw32-make: *** No rule to make target 'Makefile'.  Stop.
+CMake Error: Not a file: C:/Users/ewtra/gridlab-d/cmake-build/cmake_install.cmake
+CMake Error: Error processing file: C:/Users/ewtra/gridlab-d/cmake-build/cmake_install.cmake
+
+ewtra@Eric_Traubs_PC MINGW64 /c/Users/ewtra/gridlab-d/cmake-build
+$
